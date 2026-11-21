@@ -835,6 +835,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#can-a-customer-see-the-orders-of-other-customers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Can a customer see the orders of other customers?
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1675,6 +1686,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#can-a-customer-see-the-orders-of-other-customers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Can a customer see the orders of other customers?
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1987,6 +2009,8 @@
 <p>Edit <code>security.yml</code> and restart the application. A starting password other than the user name needs a bcrypt hash from <code>pisa hash-password</code>.</p>
 <h3 id="can-a-role-do-more-than-the-entity-allows">Can a role do more than the entity allows?<a class="headerlink" href="#can-a-role-do-more-than-the-entity-allows" title="Permanent link">&para;</a></h3>
 <p>No. A user's rights are the union of their roles, limited by the entity's <code>@operations</code>.</p>
+<h3 id="can-a-customer-see-the-orders-of-other-customers">Can a customer see the orders of other customers?<a class="headerlink" href="#can-a-customer-see-the-orders-of-other-customers" title="Permanent link">&para;</a></h3>
+<p>Not if the entity is <code>@owned</code> and the role of the customer is <code>own</code>: each row belongs to the user who created it, and a row of someone else answers 404. Without these two words every user who may read an entity sees all its rows. Staff roles (without <code>own</code>) still see everything. See <a href="../pisa-user-guide/#rows-that-belong-to-a-user">Rows that belong to a user</a> (TypeScript target).</p>
 <h2 id="tools-and-setup">Tools and setup<a class="headerlink" href="#tools-and-setup" title="Permanent link">&para;</a></h2>
 <h3 id="how-do-i-know-which-tools-pisa-needs-on-my-machine">How do I know which tools Pisa needs on my machine?<a class="headerlink" href="#how-do-i-know-which-tools-pisa-needs-on-my-machine" title="Permanent link">&para;</a></h3>
 <p><code>pisa setup --for &lt;target&gt;</code> checks them: a JDK 17 or newer for Spring Boot, Node.js 24 or newer and npm for TypeScript and for a site without a server. Everything else is optional. See <a href="../pisa-user-guide/#pisa-setup">pisa setup</a> and <a href="../pisa-user-guide/#setup-at-a-glance">Setup at a glance</a>.</p>

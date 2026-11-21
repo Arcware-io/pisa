@@ -758,6 +758,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Adding login, users and roles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rows-that-belong-to-a-user" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rows that belong to a user
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -2040,6 +2057,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Adding login, users and roles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rows-that-belong-to-a-user" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rows that belong to a user
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -2677,7 +2711,7 @@
 
 <h1 id="pisa-user-guide">Pisa User Guide<a class="headerlink" href="#pisa-user-guide" title="Permanent link">&para;</a></h1>
 <p>Pisa turns a short description of your data and architecture into a working web application — a REST API, web pages, tests and build files — in either Java (Spring Boot) or TypeScript (Hono + Prisma).</p>
-<p>This guide covers <strong>Pisa 0.17.0</strong>. If anything here disagrees with <code>pisa --help</code>, trust the help output.</p>
+<p>This guide covers <strong>Pisa 0.18.0</strong>. If anything here disagrees with <code>pisa --help</code>, trust the help output.</p>
 <p><strong>Where to start:</strong></p>
 <ul>
 <li><strong>Brand new?</strong> Read <a href="#how-pisa-works">How Pisa works</a> (one minute), then <a href="#installing-pisa">Install</a> and follow the <a href="#quick-start">Quick start</a>.</li>
@@ -3261,7 +3295,7 @@ entity Company {
     }
 }
 </code></pre></div>
-<p>If you leave out <code>roles</code>, you get <code>ADMIN</code> and <code>USER</code>, both with full access. Use <code>*: read</code> inside a role to set a default for all other entities. The editor checks the block (a role only once, an entity only once per role, only the four operations; an unknown entity is a warning) and supports <em>Go to Definition</em> on entity names. <code>generate</code> checks that the entities exist (<code>security.yml is not valid: … no entity …</code>). <code>propose-architecture</code> writes the block if your description names roles and their rights.</p>
+<p>If you leave out <code>roles</code>, you get <code>ADMIN</code> and <code>USER</code>, both with full access. Use <code>*: read</code> inside a role to set a default for all other entities. The editor checks the block (a role only once, an entity only once per role, only the four operations; an unknown entity is a warning) and supports <em>Go to Definition</em> on entity names. <code>generate</code> checks that the entities exist (<code>security.yml is not valid: … no entity …</code>). <code>propose-architecture</code> writes the block if your description names roles and their rights. A role can be marked <code>own</code> (<code>CUSTOMER own { … }</code>): it then sees only the rows it owns, see <a href="#rows-that-belong-to-a-user">Rows that belong to a user</a>.</p>
 <p>Then run <code>pisa init … --adl … --force</code> and <code>generate</code>. Pisa creates:</p>
 <ul>
 <li>A <strong><code>security.yml</code></strong> file listing roles and users. Pisa writes it once and never overwrites it — it's yours to edit. To regenerate it from the <code>.adl</code>, delete it first.</li>
@@ -3297,10 +3331,43 @@ entity Company {
 <li><strong>Display mode:</strong> clicking a table row opens the record read-only (fields locked, no save button). Users who may <code>update</code> see an <strong>Edit</strong> button. You can link straight to a record with <code>&lt;page&gt;.html#view=&lt;id&gt;</code> or <code>#edit=&lt;id&gt;</code>. Today the display mode follows the rights alone; you can't switch it on or off in the specs.</li>
 <li><strong>Session:</strong> a cookie; with Spring with a CSRF token, with TypeScript <code>HttpOnly</code> and <code>SameSite=Lax</code>. The H2 console (Spring) is for <code>ADMIN</code> only.</li>
 </ul>
-<p><strong>Testing:</strong> the generated tests use their own test users (in <code>src/test/resources/security-test.yml</code> or <code>test/security-test.yml</code>, hashes only), so they don't depend on your <code>security.yml</code>: <code>tester</code> may do everything the entities allow, <code>nobody</code> nothing, and there's one test user <code>as-&lt;role&gt;</code> per role. The tests check 401/403, the forms, <code>/api/me</code>, the password change and — for every role and every entity — what the role may do (<code>RolesTest</code> or <code>test/api/roles.test.ts</code>). A browser test goes through the first login.</p>
+<p><strong>Testing:</strong> the generated tests use their own test users (in <code>src/test/resources/security-test.yml</code> or <code>test/security-test.yml</code>, hashes only), so they don't depend on your <code>security.yml</code>: <code>tester</code> may do everything the entities allow, <code>nobody</code> nothing, and there's one test user <code>as-&lt;role&gt;</code> per role. The tests check 401/403, the forms, <code>/api/me</code>, the password change and — for every role and every entity — what the role may do (<code>RolesTest</code> or <code>test/api/roles.test.ts</code>). A browser test goes through the first login. With roles marked <code>own</code> (TypeScript) there is a second test user <code>as-&lt;role&gt;-2</code> per such role and a test, <code>test/api/owner.test.ts</code>, that checks that the one does not see the rows of the other (see <a href="#rows-that-belong-to-a-user">Rows that belong to a user</a>).</p>
 <p><strong>To turn login off:</strong> remove the line from the <code>.adl</code>, run <code>init … --force</code>, then <code>generate</code>. Pisa deletes the login files it created, unless you changed them (then it prints the <code>rm</code> command). <code>security.yml</code> stays yours.</p>
 <p><strong>Moving up from 0.12.x:</strong> <code>init --force</code> removes the old password file. Passwords users chose earlier no longer apply.</p>
-<p><strong>Not supported:</strong> user management in the browser, password reset by email, JWT tokens, external login providers (Keycloak, OIDC), per-field or per-row permissions, HTTPS, or limits on login attempts.</p>
+<p><strong>Not supported:</strong> user management in the browser, password reset by email, JWT tokens, external login providers (Keycloak, OIDC), per-field permissions (rows that belong to a user are possible: see <a href="#rows-that-belong-to-a-user">Rows that belong to a user</a>, <code>@owned</code> and <code>own</code>), HTTPS, or limits on login attempts.</p>
+<h4 id="rows-that-belong-to-a-user">Rows that belong to a user<a class="headerlink" href="#rows-that-belong-to-a-user" title="Permanent link">&para;</a></h4>
+<p>By default everyone who may read an entity sees all its rows. For an application where each user sees only their own data (customers who see only their own orders), mark the entity in the model and the role in the architecture. This works for the TypeScript target (<code>hono-prisma</code>).</p>
+<div class="highlight"><pre><span></span><code>@owned
+entity Order {
+    @id id: Long
+    note: String?
+}
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>container api : backend {
+    authentication session
+    roles {
+        ADMIN                                       // sees all rows
+        STAFF { Product: read }                     // sees all rows
+        CUSTOMER own { Order: create, read, update } // sees only the rows it owns
+    }
+}
+</code></pre></div>
+<ul>
+<li><strong><code>@owned</code></strong> goes before <code>entity</code>, after <code>@table</code> and <code>@operations</code>, without arguments. Every row of the entity then has an <strong>owner</strong>: the user who created it. Only a root entity can be <code>@owned</code>, not a part (<code>composed</code>): a part belongs to its root. The owner is a column <code>owner</code> that is not shown in the JSON and cannot be set by a request.</li>
+<li><strong><code>own</code></strong> goes after the name of a role (<code>CUSTOMER own { … }</code>, or <code>GUEST own</code> without rules). A user whose roles are all <code>own</code> sees, changes and deletes only the rows they own, of every <code>@owned</code> entity. An entity that is not <code>@owned</code> (here <code>Product</code>) stays shared, within what the role allows. A user with one role that is not <code>own</code> (<code>ADMIN</code>, <code>STAFF</code>) sees all rows; the rights of the roles add up as always.</li>
+<li><strong>What a user gets for the row of someone else</strong> is a 404, the same answer as for a row that does not exist; <code>PUT</code> and <code>DELETE</code> change nothing. Where the role may not do the operation at all, the answer is the 403 of any missing right. The collection of such a row (<code>/api/orders/{id}/lines</code>) is a 404 too, and a reference to a row of someone else in a new row (<code>order</code> of a new <code>Line</code>) is refused like a reference to a row that does not exist: 400 <code>A referenced row does not exist.</code></li>
+<li><strong>The creator owns the row</strong>, a user without <code>own</code> too: a row made by <code>stella</code> of <code>STAFF</code> is hers, a customer does not see it. A row cannot be handed over. Rows from <code>sampleData</code> have no owner; only users without <code>own</code> see them.</li>
+<li><strong><code>security.yml</code></strong> knows who is who. <code>pisa init</code> writes the list <code>own: [CUSTOMER]</code> and an <code>id</code> for every starter user, a UUID that is the same for the same name (version 5, in the DNS namespace of RFC 4122), so <code>pisa replay</code> stays the same:</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="nt">own</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">CUSTOMER</span><span class="p p-Indicator">]</span>
+<span class="nt">roles</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="w"> </span><span class="nv">…</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="nt">users</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">customer</span><span class="p p-Indicator">,</span><span class="nt"> id</span><span class="p">:</span><span class="w"> </span><span class="nv">3f2b8c1e-…</span><span class="p p-Indicator">,</span><span class="nt"> roles</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">CUSTOMER</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<p>Like the rest of the file it is yours. A user without <code>id</code> gets the same value from the application; a file without <code>own</code> limits nobody. After you change <code>own</code> in the <code>.adl</code>, run <code>init … --force</code> and delete the old <code>security.yml</code>, as for the roles.
+- <strong><code>pisa generate</code> checks</strong> that <code>@owned</code> has a login to belong to (an error), says when an <code>own</code> role has no <code>@owned</code> entity (a warning: it sees all rows) or an <code>@owned</code> entity has no <code>own</code> role (a note: every role sees all rows), and refuses both words for any target but <code>hono-prisma</code> (<code>spring-boot</code>, <code>alpine-json</code>) and writes nothing.
+- <strong>The word <code>own</code> is a keyword</strong> of the <code>.adl</code>: a role cannot be called <code>own</code>. As the first role of a block it is a syntax error; a role name followed by <code>own</code> reads as that role being <code>own</code> (<code>ADMIN own</code>), so a role called <code>own</code> after another role is not a role but a marker. Write roles in capitals as in the examples.
+- <strong>Tests:</strong> with <code>own</code> roles <code>pisa generate</code> writes <code>test/api/owner.test.ts</code> and, next to <code>as-&lt;role&gt;</code>, a second user <code>as-&lt;role&gt;-2</code> (<code>as-customer</code> and <code>as-customer-2</code>) into <code>test/security-test.yml</code> (the <code>own</code> list too). The test makes a row as the first user and checks that the second one neither sees nor changes it (404, or 403 for an operation the role may not do), that a role without <code>own</code> sees it, that shared entities are the same for both, and that the second user cannot tie a new row to the first user's row. The limits are in <a href="#not-yet-possible">Not yet possible</a>.</p>
 <h3 id="changing-your-application-features-and-stories">Changing your application: features and stories<a class="headerlink" href="#changing-your-application-features-and-stories" title="Permanent link">&para;</a></h3>
 <p>Once the application exists, a change starts as a <strong>story</strong>: a short text that says what the change must achieve, with <strong>acceptance criteria</strong> written from the requester's point of view (when is it done, as the requester asked for it?). Stories live in <code>spec/features/</code>, next to the base specs in <code>spec/base/</code>:</p>
 <div class="highlight"><pre><span></span><code>spec/
@@ -3390,7 +3457,7 @@ pisa<span class="w"> </span>story<span class="w"> </span>--check<span class="w">
 </tr>
 <tr>
 <td><code>authentication session</code> + <code>roles { … }</code></td>
-<td>Login with users and roles (<a href="#adding-login-users-and-roles">details</a>)</td>
+<td>Login with users and roles (<a href="#adding-login-users-and-roles">details</a>); a role marked <code>own</code> (<code>CUSTOMER own { … }</code>) sees only the rows it owns (<a href="#rows-that-belong-to-a-user">rows that belong to a user</a>)</td>
 </tr>
 <tr>
 <td><code>package</code></td>
@@ -3457,6 +3524,7 @@ pisa<span class="w"> </span>story<span class="w"> </span>--check<span class="w">
 <p>A frontend has <code>versions</code> only as a single-tier site; the versions of a frontend that a backend serves are written in that backend. <code>pisa update-versions</code> and <code>propose-architecture</code> write the same real names.</p>
 <h4 id="what-the-editor-offers">What the editor offers<a class="headerlink" href="#what-the-editor-offers" title="Permanent link">&para;</a></h4>
 <p>While you write an <code>.adl</code>, the editor (the IntelliJ and VS Code plugins, which carry the language server of dml-lang) offers only what is valid at the cursor, so that a suggestion is never an error a moment later: a setting or block once; no <code>servedBy</code> next to <code>storage json</code>; <code>storage json</code> only as the only container; <code>package</code> and <code>versions</code> of a frontend only with <code>storage json</code>; <code>roles</code> only with <code>authentication</code>; <code>uses</code> only with a database in the architecture; a template of <code>scm</code> only after a <code>host</code>; <code>deploy</code> only where it is valid (<code>pages</code> for a single-tier site, <code>render</code> for a backend with a <code>docker</code> block); for <code>engine</code> the engines of the runtime of the backend that uses the database; after <code>servedBy</code> only backends and after <code>uses</code> only databases; the real library names of the container in <code>versions</code>. The plugins show this only after they are rebuilt and installed with the new language server.</p>
+<p>In a <code>.dml</code> the editor offers the annotations in front of <code>entity</code> once and in their order (<code>@table</code>, <code>@operations</code>, <code>@owned</code>); choosing one replaces what you typed from the <code>@</code> on, every annotation with a mandatory bracket brings it: <code>@operations(</code> (so you go on with the first operation), <code>@table("</code> and <code>@column("</code> (so you go on with the name). Inside <code>@operations(</code> the operations that are not listed yet, <code>read</code> first (it is required) and each with a short description (<code>create</code>, <code>update</code>, <code>delete</code>).</p>
 <p>What the file doesn't name (packages, ports, users, console) stays as it is in the plan. The <code>pipeline</code>, <code>scm</code>, <code>docker</code>, <code>ci</code>, <code>release</code>, <code>host</code>, <code>image</code>, <code>compose</code> and similar words are keywords and no longer work as part of a package name (<code>package io.github.x</code> still does).</p>
 <p><strong>App name:</strong> the start page shows the name after <code>architecture</code> (here "Library") as its heading and as the browser tab title. It's stored as <code>app.title</code> in <code>application.yml</code>, which <code>init</code> writes once. To change it, edit it there and restart; no <code>generate</code> needed. Without an <code>.adl</code>, the artifact ID is used.</p>
 <h3 id="switching-from-h2-to-postgresql">Switching from H2 to PostgreSQL<a class="headerlink" href="#switching-from-h2-to-postgresql" title="Permanent link">&para;</a></h3>
@@ -3757,6 +3825,7 @@ gh<span class="w"> </span>repo<span class="w"> </span>create<span class="w"> </s
 </tbody>
 </table>
 <p>Browser tests use <strong>Playwright for Java</strong>, find fields by their <code>name</code> attribute (so a layout from the mockup doesn't change the tests), and carry the JUnit tag <code>ui</code>, so <code>./mvnw test</code> skips them. The first Maven build loads Playwright once (about 200 MB), the first <code>-Pui</code> run adds a Chromium browser; after that it works offline. The tests with <strong>Testcontainers</strong> start a <code>postgres</code> container in Docker themselves and delete it afterwards, so they need Docker running; <code>-Pui,testcontainers</code> switches on both profiles, and the generated CI includes the profile. With H2 there are neither those tests nor the profile. TypeScript projects use <code>npm test</code> and <code>npm run test:ui</code>; against PostgreSQL, start <code>docker compose up -d db</code> first, then <code>npm test</code>.</p>
+<p>With roles marked <code>own</code>, the TypeScript target also writes <code>test/api/owner.test.ts</code> (a user of an <code>own</code> role does not reach the rows of another) and the second test users <code>as-&lt;role&gt;-2</code>: see <a href="#rows-that-belong-to-a-user">Rows that belong to a user</a>.</p>
 <p>Acceptance tests of stories run only on demand: <code>./mvnw test -Pac</code> (Spring) or <code>npm run test:ac</code> (Hono). See <a href="#pisa-story"><code>pisa story</code></a>.</p>
 <h3 id="optional-tutorial-steps-you-can-do-by-hand">Optional tutorial steps you can do by hand<a class="headerlink" href="#optional-tutorial-steps-you-can-do-by-hand" title="Permanent link">&para;</a></h3>
 <p><code>pisa play</code> skips some tutorial steps. You can do them yourself at any time, in any existing project:</p>
@@ -4166,7 +4235,7 @@ pisa story --list [--project &lt;dir&gt;]
 </code></pre></div>
 <p>Works off a user story of your application in five phases, one file per phase, in <code>spec/features/NNN-&lt;feature&gt;/stories/NNN-&lt;story&gt;/</code> (the same phases and files as <code>pisa extend</code>, which does this for Pisa itself). A <strong>feature</strong> (<code>feature.md</code>: goal, scope, its stories) groups the stories of one theme. Your base specs stay in <code>spec/base/</code>.</p>
 <ul>
-<li><strong><code>--specify "&lt;sentence&gt;"</code></strong> asks the language model (<code>pi</code> must be set up, as for <code>propose-model</code>) to write a story from your sentence: a description, acceptance criteria <code>AC1</code> … <code>ACn</code> (1 to 10, each one checkable by a test) and proposals for the next stories. It also chooses the feature the story belongs to, or starts the first one (<code>feature.md</code> gets its goal and scope). Pisa checks the answer (no placeholder, IDs in order, no <code>ß</code>, the language of your sentence; a wrong answer goes back, 3 attempts, then an error and nothing is written), prints what it understood and asks <code>Write? [Y/n/f]</code>: <code>Y</code> or Enter writes, <code>n</code> stops without writing, <code>f</code> asks for another feature number and chooses again. The model says when an existing story already covers your sentence (<code>Similar to: …</code> under <code>Understood as:</code>); then a second yes is needed (<code>Create a new story anyway? [y/N]</code>, default no). A word match between your sentence and the existing titles does the same. The proposed next stories are only text under <code>## Next stories (suggested)</code> in <code>feature.md</code>: a sentence that matches one of them turns it into the story. <code>--feature NNN</code> fixes the feature; the question stays. <strong>Open points and the dialog.</strong> The model may list what your text leaves undecided as open points (<code>notes</code>). If there are any, you are at a terminal and it is not CI, Pisa does not write at once but asks them: <code>3 open points, I ask them now</code>, one question <code>i/N</code> each (at most five; the others stay under <code>## Open</code>). Where its own documentation answers a point with high confidence (see <a href="#pisa-ask"><code>pisa ask</code></a>), Pisa shows the passage and its source and <code>Enter</code> takes it as your answer; any text replaces it, and <code>Enter</code> without a proposal leaves the point open. The model then works your answers into the spec (a second call, checked as the first), Pisa says <code>All open points are clarified.</code> and asks once <code>More questions or remarks? Text = work in, Enter = continue.</code> (a text is worked in too, at most three rounds; if your text is a question, the model answers it briefly and Pisa shows the answer, <code>Answer: …</code>, before it asks again, and <code>pisa story --specify</code> shows the story again with the change). <code>Enter</code> writes the story (<code>## Open</code> then holds <code>None.</code> or the points left open) and Pisa asks <code>Continue with --plan? [Y/n]</code>: yes runs <code>--plan</code> for what was written, nothing after it starts by itself. <code>--no-ask</code>, CI and a missing terminal switch the dialog off: the open points stay under <code>## Open</code>, as before. The messages of <code>--specify</code> (the summary <code>Understood as:</code>, the questions and the dialog) are in the language of your text (English, German or French; error messages and the passages of the documentation stay English). For <code>pisa story --specify</code> the dialog replaces the question <code>Write? [Y/n/f]</code>. <strong>Not allowed in CI:</strong> with the environment variable <code>CI</code> set, it stops before it asks the model.</li>
+<li><strong><code>--specify "&lt;sentence&gt;"</code></strong> asks the language model (<code>pi</code> must be set up, as for <code>propose-model</code>) to write a story from your sentence: a description, acceptance criteria <code>AC1</code> … <code>ACn</code> (1 to 10, each one checkable by a test) and proposals for the next stories. It also chooses the feature the story belongs to, or starts the first one (<code>feature.md</code> gets its goal and scope). Pisa checks the answer (no placeholder, IDs in order, no German sharp s, the language of your sentence; a wrong answer goes back, 3 attempts, then an error and nothing is written), prints what it understood and asks <code>Write? [Y/n/f]</code>: <code>Y</code> or Enter writes, <code>n</code> stops without writing, <code>f</code> asks for another feature number and chooses again. The model says when an existing story already covers your sentence (<code>Similar to: …</code> under <code>Understood as:</code>); then a second yes is needed (<code>Create a new story anyway? [y/N]</code>, default no). A word match between your sentence and the existing titles does the same. The proposed next stories are only text under <code>## Next stories (suggested)</code> in <code>feature.md</code>: a sentence that matches one of them turns it into the story. <code>--feature NNN</code> fixes the feature; the question stays. <strong>Open points and the dialog.</strong> The model may list what your text leaves undecided as open points (<code>notes</code>). If there are any, you are at a terminal and it is not CI, Pisa does not write at once but asks them: <code>3 open points, I ask them now</code>, one question <code>i/N</code> each (at most five; the others stay under <code>## Open</code>). Where its own documentation answers a point with high confidence (see <a href="#pisa-ask"><code>pisa ask</code></a>), Pisa shows the passage and its source and <code>Enter</code> takes it as your answer; any text replaces it, and <code>Enter</code> without a proposal leaves the point open. The model then works your answers into the spec (a second call, checked as the first), Pisa says <code>All open points are clarified.</code> and asks once <code>More questions or remarks? Text = work in, Enter = continue.</code> (a text is worked in too, at most three rounds; if your text is a question, the model answers it briefly and Pisa shows the answer, <code>Answer: …</code>, before it asks again, and <code>pisa story --specify</code> shows the story again with the change). <code>Enter</code> writes the story (<code>## Open</code> then holds <code>None.</code> or the points left open) and Pisa asks <code>Continue with --plan? [Y/n]</code>: yes runs <code>--plan</code> for what was written, nothing after it starts by itself. <code>--no-ask</code>, CI and a missing terminal switch the dialog off: the open points stay under <code>## Open</code>, as before. The messages of <code>--specify</code> (the summary <code>Understood as:</code>, the questions and the dialog) are in the language of your text (English, German or French; error messages and the passages of the documentation stay English). For <code>pisa story --specify</code> the dialog replaces the question <code>Write? [Y/n/f]</code>. <strong>Not allowed in CI:</strong> with the environment variable <code>CI</code> set, it stops before it asks the model.</li>
 <li><strong><code>01-spec.md</code></strong> holds the criteria as a table (<code>| AC1 | … |</code>), written from the requester's point of view, in business language.</li>
 <li><strong>Acceptance tests</strong> carry the number of the criterion in their name, <code>acceptance("AC1: …")</code> (from <code>test/support/acceptance.ts</code> in TypeScript, <code>@Acceptance</code> in Java), and live in <code>stories/&lt;name&gt;/tests/</code> of the project (<code>&lt;name&gt;</code> is the feature, or <code>&lt;feature&gt;-&lt;story&gt;</code> for a further story). They run <strong>only</strong> with <code>PISA_ACCEPTANCE=1</code>: <code>./mvnw test -Pac</code> (Spring; the profile <code>ac</code> of the <code>pom.xml</code> adds <code>stories/</code> as a test folder with the build-helper plugin, so the folder need not match the Java package; a project from an earlier version gets it with <code>pisa init … --force</code>) or <code>npm run test:ac</code> (Hono), never in the normal build. In Spring every acceptance test carries the JUnit tag of its criterion next to <code>@Acceptance</code>: <code>@Tag("AC1")</code>; class and method names are free. Use case tests (<code>UC1: …</code>) stay separate and run in the normal build. One criterion: <code>./mvnw test -Pac -Dgroups=AC2</code> or <code>ACCEPTANCE_PATTERN="AC2:" npm run test:ac:story</code>.</li>
 <li><strong><code>--test</code></strong> freezes the test files (SHA-256 in the table "Frozen files" of <code>03-test.md</code>) and warns about a criterion without a test. The language model writes only the bodies of the tests: Pisa writes the frame of the test file (package, imports and set-up copied from an existing MockMvc test of the project, one method per criterion with <code>@Acceptance</code> and <code>@Tag("ACn")</code> in Spring, <code>acceptance("ACn: …")</code> in Hono), so a forgotten tag or a wrong import line cannot occur; Pisa still checks that the tests compile and fail before the implementation (three attempts). A Spring project without an existing MockMvc test falls back to a model that writes the whole file.</li>
@@ -4346,6 +4415,7 @@ entity Book {
 <ul>
 <li><code>@table("NAME")</code> and <code>@column("NAME")</code> override the generated table and column names (before <code>entity</code>, or before a field, after <code>@id</code>: <code>@id @column("ID") id: Long</code>). Use letters, digits and <code>_</code>, not starting with a digit. Tables of a folder and columns of an entity must differ (case-insensitive). The column of a relation can't be named yet.</li>
 <li><code>@operations(…)</code> limits what can be done with an entity (see <a href="#restricting-what-can-be-done-with-an-entity">Restricting what can be done with an entity</a>).</li>
+<li><code>@owned</code> marks an entity whose rows belong to the user who created them; a role marked <code>own</code> in the <code>.adl</code> then sees only its own rows (see <a href="#rows-that-belong-to-a-user">Rows that belong to a user</a>). It stands after <code>@table</code> and <code>@operations</code>, before <code>entity</code>, and needs a login.</li>
 </ul>
 <p><strong>One folder = one model.</strong> All <code>.dml</code> files in a folder share their names; duplicates are reported as errors.</p>
 <h3 id="form-layout-uimd">Form layout (<code>.ui.md</code>)<a class="headerlink" href="#form-layout-uimd" title="Permanent link">&para;</a></h3>
@@ -4611,7 +4681,7 @@ pisa<span class="w"> </span>generate<span class="w"> </span>--file<span class="w
 </tbody>
 </table>
 <h2 id="not-yet-possible">Not yet possible<a class="headerlink" href="#not-yet-possible" title="Permanent link">&para;</a></h2>
-<p>So you don't go looking for things that aren't there yet (as of 0.17.0):</p>
+<p>So you don't go looking for things that aren't there yet (as of 0.18.0):</p>
 <table>
 <thead>
 <tr>
@@ -4646,15 +4716,19 @@ pisa<span class="w"> </span>generate<span class="w"> </span>--file<span class="w
 </tr>
 <tr>
 <td>Single-tier site</td>
-<td><code>storage json</code> allows one container only. No login or roles, no <code>docker</code>, no <code>deploy render</code>; no <code>manyToMany</code>, <code>oneToMany</code> without <code>mappedBy</code> and <code>oneToOne</code> without <code>composed</code>; no tests from use cases (<code>.uc.md</code>); no UI components setting in the <code>.adl</code> (the pages come from the form specs). Later (not built): an Electron app and a desktop app.</td>
+<td><code>storage json</code> allows one container only. No login or roles, no <code>docker</code>, no <code>deploy render</code>; no <code>manyToMany</code>, <code>oneToMany</code> without <code>mappedBy</code> and <code>oneToOne</code> without <code>composed</code>; no tests from use cases (<code>.uc.md</code>); no UI components setting in the <code>.adl</code> (the pages come from the form specs); no <code>@owned</code> and <code>own</code> (they need a login). Later (not built): an Electron app and a desktop app.</td>
 </tr>
 <tr>
 <td>TypeScript target</td>
 <td><code>manyToMany</code>, <code>oneToMany</code> without <code>mappedBy</code>, <code>oneToOne</code> without <code>composed</code>, IDs larger than 32-bit.</td>
 </tr>
 <tr>
+<td>Owner rights</td>
+<td>Only the target <code>hono-prisma</code>: <code>spring-boot</code> and <code>alpine-json</code> refuse <code>@owned</code> and <code>own</code> (<code>pisa generate</code> stops and writes nothing). One <code>owner</code> column per entity, no chain (a row is not owned because its parent is); the creator owns the row (a row made by staff belongs to the staff user), no hand-over; unique fields are unique across all owners; sample data has no owner (only users without <code>own</code> see it); the collection of an unknown row of an <code>@owned</code> entity is a 404, for every other entity an empty page; <code>propose-architecture</code> does not propose <code>own</code> (write it by hand).</td>
+</tr>
+<tr>
 <td>Login</td>
-<td>User management in the browser, password reset by email, JWT, Keycloak/OIDC, per-field or per-row permissions, HTTPS, login rate limits.</td>
+<td>User management in the browser, password reset by email, JWT, Keycloak/OIDC, per-field permissions (rows that belong to a user: see <a href="#rows-that-belong-to-a-user">Rows that belong to a user</a>, <code>@owned</code> and <code>own</code>), HTTPS, login rate limits.</td>
 </tr>
 <tr>
 <td>Docker</td>
@@ -4721,8 +4795,8 @@ pisa<span class="w"> </span>generate<span class="w"> </span>--file<span class="w
 </thead>
 <tbody>
 <tr>
-<td>next release (not released yet)</td>
-<td><code>pisa ask</code> (a question answered from the documentation of Pisa with the source and a confidence; <code>--next</code> says what to do next in a folder), the MCP tools <code>lookup_docs</code> and <code>project_status</code>, <code>pisa setup</code> (which tools a project needs and which are there) with <code>--install</code> (installs a missing JDK or Node.js with a manager that is already on the machine, after asking), the dialog of <code>pisa story --specify</code> and <code>pisa extend --specify</code> about open points (<code>--no-ask</code>, in the language of your text), the line <code>Next: …</code> after every phase of <code>pisa story</code> and <code>pisa extend</code>, and the <a href="../pisa-howto/">How-To</a> and the <a href="../pisa-faq/">FAQ</a>.</td>
+<td>0.18.0</td>
+<td><code>pisa ask</code> (a question answered from the documentation of Pisa with the source and a confidence; <code>--next</code> says what to do next in a folder), the MCP tools <code>lookup_docs</code> and <code>project_status</code>, <code>pisa setup</code> (which tools a project needs and which are there) with <code>--install</code> (installs a missing JDK or Node.js with a manager that is already on the machine, after asking), the dialog of <code>pisa story --specify</code> and <code>pisa extend --specify</code> about open points (<code>--no-ask</code>, in the language of your text), the line <code>Next: …</code> after every phase of <code>pisa story</code> and <code>pisa extend</code>, owner rights (<code>@owned</code> in the model and <code>own</code> on a role: a user sees only the rows they own; TypeScript target, see <a href="#rows-that-belong-to-a-user">Rows that belong to a user</a>), and the <a href="../pisa-howto/">How-To</a> and the <a href="../pisa-faq/">FAQ</a>.</td>
 </tr>
 <tr>
 <td>0.17.0</td>

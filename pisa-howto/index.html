@@ -776,6 +776,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#how-do-i-let-customers-see-only-their-own-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How do I let customers see only their own rows?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#how-do-i-reset-a-forgotten-password" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1771,6 +1782,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#how-do-i-let-customers-see-only-their-own-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How do I let customers see only their own rows?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#how-do-i-reset-a-forgotten-password" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2291,6 +2313,17 @@ pisa<span class="w"> </span>generate<span class="w"> </span>--file<span class="w
 }
 </code></pre></div>
 <p>A role's rights are limited by the entity's <code>@operations</code>.</p>
+<h3 id="how-do-i-let-customers-see-only-their-own-rows">How do I let customers see only their own rows?<a class="headerlink" href="#how-do-i-let-customers-see-only-their-own-rows" title="Permanent link">&para;</a></h3>
+<p>Mark the entity with <code>@owned</code> in the model and the role with <code>own</code> in the architecture (TypeScript target):</p>
+<div class="highlight"><pre><span></span><code>@owned
+entity Order { @id id: Long }
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>roles {
+    ADMIN
+    CUSTOMER own { Order: create, read, update }
+}
+</code></pre></div>
+<p>A user of the role <code>CUSTOMER</code> then sees, changes and deletes only the rows they created; a row of someone else answers 404. <code>ADMIN</code> still sees all rows, and entities without <code>@owned</code> stay shared. See <a href="../pisa-user-guide/#rows-that-belong-to-a-user">Rows that belong to a user</a>.</p>
 <h3 id="how-do-i-reset-a-forgotten-password">How do I reset a forgotten password?<a class="headerlink" href="#how-do-i-reset-a-forgotten-password" title="Permanent link">&para;</a></h3>
 <p>Delete the user's row from the table <code>usr_password</code>. With the in-memory H2 database the table empties on every restart anyway.</p>
 <h3 id="how-do-i-turn-login-off-again">How do I turn login off again?<a class="headerlink" href="#how-do-i-turn-login-off-again" title="Permanent link">&para;</a></h3>
