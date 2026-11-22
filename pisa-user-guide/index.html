@@ -1364,6 +1364,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#the-diagram-of-the-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The diagram of the architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#writing-your-own-tutorials-for-pisa-play" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2663,6 +2674,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#the-diagram-of-the-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The diagram of the architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#writing-your-own-tutorials-for-pisa-play" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3624,7 +3646,7 @@ docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> 
 <li>In the service's <strong>Settings ▸ Deploy Hook</strong>, copy the URL. Save it in GitHub under <strong>Settings ▸ Secrets and variables ▸ Actions</strong> as <code>RENDER_DEPLOY_HOOK_URL</code>. The URL is secret; Pisa never writes it into a file.</li>
 <li>Push a tag to deploy. Only the hook deploys, so only releases.</li>
 </ol>
-<p><strong>Free tier limits:</strong> the service sleeps after 15 minutes idle (about a minute to wake), has 750 instance hours a month and no persistent disk. H2 and SQLite data — including chosen passwords — are lost on every restart. Render's free PostgreSQL expires after 30 days, so <code>deploy render</code> with <code>engine postgresql</code> warns and creates no database: bring your own. <strong>Not checked:</strong> a real deploy.</p>
+<p><strong>Free tier limits:</strong> the service sleeps after 15 minutes idle (about a minute to wake), has 750 instance hours a month and no persistent disk. H2 and SQLite data — including chosen passwords — are lost on every restart. Render's free PostgreSQL expires after 30 days, so <code>deploy render</code> with <code>engine postgresql</code> warns and creates no database: bring your own. The Spring sample of the address tutorial runs this way on Render: <a href="https://adressen-spring.onrender.com/">https://adressen-spring.onrender.com/</a> (the first call after an idle period takes about a minute). <strong>Not checked:</strong> the deploy hook of the generated <code>cd.yml</code> on a tag.</p>
 <h3 id="example-data">Example data<a class="headerlink" href="#example-data" title="Permanent link">&para;</a></h3>
 <p>An empty application is hard to judge. Add a <code>sampleData</code> block and the generated project fills itself with realistic records when it starts, made from your model with a Faker library: <a href="https://www.datafaker.net/">datafaker</a> for Spring, <a href="https://fakerjs.dev/"><code>@faker-js/faker</code></a> for Hono.</p>
 <div class="highlight"><pre><span></span><code>sampleData {
@@ -4274,7 +4296,7 @@ pisa extend --format                        # tidies the Markdown of every featu
 <div class="highlight"><pre><span></span><code>pisa ask "&lt;question&gt;" [--project &lt;dir&gt;]
 pisa ask --next [--project &lt;dir&gt;]
 </code></pre></div>
-<p>Looks a question up in the documentation that comes with Pisa (this guide, the tutorials, the <a href="../pisa-howto/">How-To</a>, the <a href="../pisa-faq/">FAQ</a> and the help of every command) and prints the best passages, the best first, each with its source. It needs no model and writes nothing.</p>
+<p>Looks a question up in the documentation that comes with Pisa (this guide, the tutorials, the <a href="../pisa-howto/">How-To</a>, the <a href="../pisa-faq/">FAQ</a> and the help of every command) and prints the best passages, the best first, each with its source. It needs no model and writes nothing. It is a light retrieval: the documents are cut into passages (each with its heading path) and ranked by a keyword search (BM25 over word stems, where a heading counts more than the text); there is no embedding and no vector store, and the index is built in memory on each call.</p>
 <div class="highlight"><pre><span></span><code>$ pisa ask "how do I reset a forgotten password?"
 Confidence: high
 
@@ -4740,7 +4762,7 @@ pisa<span class="w"> </span>generate<span class="w"> </span>--file<span class="w
 </tr>
 <tr>
 <td>Deployment</td>
-<td>Any host besides Render; a database at Render; custom domains; a health check test after the deploy. Not checked on a real account.</td>
+<td>Any host besides Render; a database at Render; custom domains; a health check test after the deploy. A first deploy on a real Render account works (<a href="https://adressen-spring.onrender.com/">https://adressen-spring.onrender.com/</a>).</td>
 </tr>
 <tr>
 <td>CI and Git hosting</td>
@@ -4795,6 +4817,10 @@ pisa<span class="w"> </span>generate<span class="w"> </span>--file<span class="w
 </thead>
 <tbody>
 <tr>
+<td>next release (not released yet)</td>
+<td>The editor writes a PlantUML diagram of the architecture when an <code>.adl</code> is saved: <code>architecture.puml</code> and <code>architecture-view.md</code> (see <a href="#the-diagram-of-the-architecture">The diagram of the architecture</a>).</td>
+</tr>
+<tr>
 <td>0.18.0</td>
 <td><code>pisa ask</code> (a question answered from the documentation of Pisa with the source and a confidence; <code>--next</code> says what to do next in a folder), the MCP tools <code>lookup_docs</code> and <code>project_status</code>, <code>pisa setup</code> (which tools a project needs and which are there) with <code>--install</code> (installs a missing JDK or Node.js with a manager that is already on the machine, after asking), the dialog of <code>pisa story --specify</code> and <code>pisa extend --specify</code> about open points (<code>--no-ask</code>, in the language of your text), the line <code>Next: …</code> after every phase of <code>pisa story</code> and <code>pisa extend</code>, owner rights (<code>@owned</code> in the model and <code>own</code> on a role: a user sees only the rows they own; TypeScript target, see <a href="#rows-that-belong-to-a-user">Rows that belong to a user</a>), and the <a href="../pisa-howto/">How-To</a> and the <a href="../pisa-faq/">FAQ</a>.</td>
 </tr>
@@ -4843,6 +4869,8 @@ pisa<span class="w"> </span>generate<span class="w"> </span>--file<span class="w
 <p><strong>Upgrading from 0.9.1 or earlier:</strong> add <code>"bootstrap": "5.3.8"</code> to <code>versions</code> in <code>.pisa/architecture.plan.json</code>, then run <code>pisa init --force</code> (Pisa names the missing key).</p>
 <p><strong>Upgrading from 0.12.x:</strong> <code>init --force</code> removes the old password file (and reports <code>passwords.yml</code>). Passwords users chose earlier no longer apply.</p>
 <p><strong>Upgrading from 0.13.x:</strong> nothing to do. New projects put their specs in <code>spec/base/</code>; an existing project with files directly in <code>spec/</code> is left as it is.</p>
+<h3 id="the-diagram-of-the-architecture">The diagram of the architecture<a class="headerlink" href="#the-diagram-of-the-architecture" title="Permanent link">&para;</a></h3>
+<p>When you save an <code>.adl</code> file in the editor (and the <code>.adl</code> files of the folder have no errors), the language server writes two files next to it: <code>architecture.puml</code>, a C4 container diagram in PlantUML (containers, roles with their rights, <code>docker</code>, <code>pipeline</code>), and <code>architecture-view.md</code>, the same diagram in a Markdown file so that a Markdown preview shows it. They are written when an <code>.adl</code> is saved, only when their content changed, and they are views for people: Pisa does not read them, so they are not an input of Pisa. The name <code>architecture.md</code> is not used for this: in a project it stays the prose that <code>pisa propose-architecture</code> reads.</p>
 <h3 id="writing-your-own-tutorials-for-pisa-play">Writing your own tutorials for <code>pisa play</code><a class="headerlink" href="#writing-your-own-tutorials-for-pisa-play" title="Permanent link">&para;</a></h3>
 <p>A tutorial is a Markdown file. Each <code>```bash</code> block is a command. An HTML comment directly before a block changes how it's handled (invisible to readers):</p>
 <table>
@@ -4895,7 +4923,7 @@ pisa<span class="w"> </span>generate<span class="w"> </span>--file<span class="w
 <h3 id="what-has-and-hasnt-been-tested">What has and hasn't been tested<a class="headerlink" href="#what-has-and-hasnt-been-tested" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Verified:</strong> Docker builds and Compose for both targets (Oct 2026); PostgreSQL against a real <code>postgres:17</code> container; the Testcontainers profile (147 tests green, 25 of them against PostgreSQL, six entities, macOS with Docker Desktop); <code>update-versions</code> on real sample projects; the H2 console and TCP access; the sample projects <code>library-hono</code> and <code>library-spring</code> regenerate with the current Pisa and <code>pisa replay</code> matches their recipes.</li>
-<li><strong>Not yet verified:</strong> the install scripts and Homebrew formula (reviewed, not run); manual install on Linux and Windows; the generated CI and release workflows and issue forms on real GitHub (the Pages workflow ran on GitHub on 2026-11-19); a real Render deployment; AI proposals with a real model (only one manual run each); <code>pisa play --llm</code> with the tutorials; some IDE menu paths.</li>
+<li><strong>Not yet verified:</strong> the install scripts and Homebrew formula (reviewed, not run); manual install on Linux and Windows; the generated CI and release workflows and issue forms on real GitHub (the Pages workflow ran on GitHub on 2026-11-19); the deploy hook of the generated <code>cd.yml</code> on a tag (a first deploy to Render works: <a href="https://adressen-spring.onrender.com/">https://adressen-spring.onrender.com/</a>); AI proposals with a real model (only one manual run each); <code>pisa play --llm</code> with the tutorials; some IDE menu paths.</li>
 </ul>
 <p>Copyright (c) 2026 Arcware GmbH - Serano Colameo</p>
 
