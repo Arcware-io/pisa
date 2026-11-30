@@ -1,0 +1,1270 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Pisa is spec-driven: typed DSLs for domain model and architecture, forms and use cases as Markdown, and deterministic generation of software architectures and running applications. An LLM only proposes specs.">
+      
+      
+      
+        <link rel="canonical" href="https://arcware-io.github.io/pisa/pisa-tutorial-jeap/">
+      
+      
+        <link rel="prev" href="../pisa-tutorial-single-tier/">
+      
+      
+        <link rel="next" href="../comparison/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>jEAP (Spring Boot platform) - Pisa</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  <meta name="robots" content="noindex, nofollow">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#tutorial-an-application-on-the-jeap-platform-spring-boot-jeap-starters-quadrel" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Pisa" class="md-header__button md-logo" aria-label="Pisa" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Pisa
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              jEAP (Spring Boot platform)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Arcware-io/pisa" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Arcware-io/pisa
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Pisa" class="md-nav__button md-logo" aria-label="Pisa" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Pisa
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Arcware-io/pisa" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Arcware-io/pisa
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pisa-user-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pisa-howto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-To
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pisa-faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorials
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pisa-tutorial-spring-java/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spring Boot (Java)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pisa-tutorial-hono-typescript/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hono (TypeScript)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pisa-tutorial-single-tier/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Single tier (no server)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    jEAP (Spring Boot platform)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    jEAP (Spring Boot platform)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-method-in-four-phases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The method in four phases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#0-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Requirements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-create-a-folder-and-prepare-pisa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Create a folder and prepare Pisa
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-specify-the-architecture-with-platform-jeap-and-technology-quadrel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Specify: the architecture with platform jeap and technology quadrel
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-plan-create-the-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Plan: create the project
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-specify-the-domain-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Specify: the domain model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4a-specify-forms-and-use-cases-uimd-ucmd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4a. Specify: forms and use cases (.ui.md, .uc.md)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-implement-generate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Implement: generate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-check-the-jeap-starters-and-the-build-of-the-app-in-pomxml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Check: the jEAP starters and the build of the app in pom.xml
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-check-run-the-tests-and-start-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Check: run the tests and start it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-change-the-starters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Change the starters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-check-reproduce-the-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Check: reproduce the project
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-not-there-yet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is not there yet
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparison
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-method-in-four-phases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The method in four phases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#0-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Requirements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-create-a-folder-and-prepare-pisa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Create a folder and prepare Pisa
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-specify-the-architecture-with-platform-jeap-and-technology-quadrel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Specify: the architecture with platform jeap and technology quadrel
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-plan-create-the-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Plan: create the project
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-specify-the-domain-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Specify: the domain model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4a-specify-forms-and-use-cases-uimd-ucmd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4a. Specify: forms and use cases (.ui.md, .uc.md)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-implement-generate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Implement: generate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-check-the-jeap-starters-and-the-build-of-the-app-in-pomxml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Check: the jEAP starters and the build of the app in pom.xml
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-check-run-the-tests-and-start-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Check: run the tests and start it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-change-the-starters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Change the starters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-check-reproduce-the-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Check: reproduce the project
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-not-there-yet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is not there yet
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="tutorial-an-application-on-the-jeap-platform-spring-boot-jeap-starters-quadrel">Tutorial: an application on the jEAP platform (Spring Boot, jEAP starters, Quadrel)<a class="headerlink" href="#tutorial-an-application-on-the-jeap-platform-spring-boot-jeap-starters-quadrel" title="Permanent link">&para;</a></h1>
+<p>You build a small <strong>library</strong> (publishers and their books) as a Spring Boot application that runs on
+<a href="https://github.com/jeap-admin-ch">jEAP</a>, the Spring Boot platform of the Swiss Federal Office of Information Technology. One line in the
+architecture description (<code>.adl</code>) puts the jEAP starters into <code>pom.xml</code> (<code>platform jeap</code>), a second one makes the web interface an Angular app with
+<a href="https://www.npmjs.com/package/@quadrel-enterprise-ui/framework">Quadrel</a>, the UI framework of jEAP (<code>technology quadrel</code>). Everything else is the same as
+for a plain Spring Boot project. After every step it says what you should see.</p>
+<blockquote>
+<p>As of <code>pisa 0.18.0</code> and the next release (<code>platform jeap</code> and <code>technology quadrel</code> are new). Commands in detail: <a href="../pisa-user-guide/">User Guide</a>, section "jEAP".
+Duration: about a quarter of an hour; the first Maven build downloads the dependencies, a Node.js for the build of the app and its npm packages.</p>
+</blockquote>
+<p>No step calls an LLM: you write the architecture and the model yourself, as they are shown, and Pisa derives the forms and use cases from the model. The <a href="../pisa-tutorial-spring-java/">Spring Java tutorial</a> shows how
+an LLM proposes them from prose; with <code>platform jeap</code> that works the same (write "jEAP" into <code>spec/base/architecture.md</code>).</p>
+<h2 id="the-method-in-four-phases">The method in four phases<a class="headerlink" href="#the-method-in-four-phases" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>What you do</th>
+<th>Pisa</th>
+<th>Steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Specify</strong></td>
+<td>write the architecture (with <code>platform jeap</code> and <code>technology quadrel</code>) and the domain model; derive forms and use cases</td>
+<td>the editor and <code>pisa init</code>/<code>generate</code> check them; <code>propose-specs</code> (no LLM)</td>
+<td>2, 4, 4a</td>
+</tr>
+<tr>
+<td><strong>Plan</strong></td>
+<td>turn the architecture into a project</td>
+<td><code>init</code> (the architecture plan <code>.pisa/architecture.plan.json</code>, <code>pom.xml</code>)</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>Implement</strong></td>
+<td>generate the code</td>
+<td><code>generate</code> (deterministic, no LLM writes code)</td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Check</strong></td>
+<td>look at the starters and the app, run the tests, start it, change the starters, reproduce the project</td>
+<td><code>./mvnw test</code>, <code>replay</code></td>
+<td>6 to 9</td>
+</tr>
+</tbody>
+</table>
+<h2 id="0-requirements">0. Requirements<a class="headerlink" href="#0-requirements" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pisa 0.18.0</td>
+<td><code>pisa --version</code> shows <code>pisa 0.18.0</code> (a build with <code>platform jeap</code>: the next release, or Pisa from source). Install: User Guide, section "Installing Pisa"</td>
+</tr>
+<tr>
+<td>JDK 25</td>
+<td><code>java -version</code>. <code>pisa setup --for spring-boot</code> checks it, <code>--install</code> installs a missing one after asking</td>
+</tr>
+<tr>
+<td>Internet</td>
+<td>Maven downloads Spring Boot and the jEAP starters from Maven Central (<code>./mvnw</code> downloads Maven itself), and for the Quadrel app a Node.js (into <code>target/</code>) and the npm packages. No Node.js on your machine is needed</td>
+</tr>
+<tr>
+<td>Optional: Pisa plugin</td>
+<td>IntelliJ or VS Code completes <code>platform jeap</code> and the starters and shows errors while you write</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-create-a-folder-and-prepare-pisa">1. Create a folder and prepare Pisa<a class="headerlink" href="#1-create-a-folder-and-prepare-pisa" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>library-jeap<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>library-jeap
+pisa<span class="w"> </span>init
+</code></pre></div>
+<p>You should see: <code>Prepared .: doc/ (the user guide, the tutorials, the how-to and the FAQ) and spec/base/.</code>. No project yet, only <code>doc/</code> and an empty <code>spec/base/</code>.</p>
+<h2 id="2-specify-the-architecture-with-platform-jeap-and-technology-quadrel">2. Specify: the architecture with <code>platform jeap</code> and <code>technology quadrel</code><a class="headerlink" href="#2-specify-the-architecture-with-platform-jeap-and-technology-quadrel" title="Permanent link">&para;</a></h2>
+<p>Write <code>spec/base/architecture.adl</code>:</p>
+<!-- play: write spec/base/architecture.adl -->
+<div class="highlight"><pre><span></span><code>architecture LibraryJeap {
+    container db : database {
+        engine h2
+    }
+    container api : backend {
+        package ch.admin.bit.jeap.library
+        uses db
+        components layered
+        platform jeap
+        jeap { logging monitoring }
+    }
+    container web : frontend {
+        technology quadrel
+        servedBy api
+    }
+    sampleData { entries 5  locale "de-CH" }
+}
+</code></pre></div>
+<p>The two new lines:</p>
+<ul>
+<li><code>platform jeap</code>: the backend runs on jEAP. Only with Spring Boot (<code>runtime spring</code>, the default); with <code>runtime hono</code> it is an error.</li>
+<li>
+<p><code>jeap { logging monitoring }</code>: which starters go into <code>pom.xml</code>. <code>logging</code> gives structured logs, <code>monitoring</code> metrics and health (Prometheus).
+  Without the block, <code>platform jeap</code> turns on both. An empty block, a starter named twice or an unknown one is an error, and so is the block without <code>platform jeap</code>.</p>
+</li>
+<li>
+<p><code>technology quadrel</code>: the web interface is an Angular app with Quadrel instead of the Alpine.js pages. It needs <code>servedBy</code> a Spring backend;
+  with <code>runtime hono</code> or <code>storage json</code> it is an error.</p>
+</li>
+</ul>
+<p>In the editor (with the Pisa plugin) <code>platform</code> is offered only in a Spring backend, <code>jeap</code> only after <code>platform jeap</code>, and inside the braces only the starters not
+listed yet. <code>jeap</code> may also be part of the package name, as here.</p>
+<h2 id="3-plan-create-the-project">3. Plan: create the project<a class="headerlink" href="#3-plan-create-the-project" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>pisa<span class="w"> </span>init<span class="w"> </span>--out<span class="w"> </span>.<span class="w"> </span>--artifact<span class="w"> </span>library-jeap<span class="w"> </span>--adl<span class="w"> </span>spec/base/architecture.adl
+</code></pre></div>
+<p>You should see: <code>Architecture from spec/base/architecture.adl: …</code> and the list of files (<code>pom.xml</code>, <code>mvnw</code>, <code>src/main/resources/application.yml</code>,
+<code>.pisa/architecture.plan.json</code>, …). The plan has <code>"platform": "jeap"</code> and <code>"jeap": { "starters": ["logging", "monitoring"] }</code>.</p>
+<h2 id="4-specify-the-domain-model">4. Specify: the domain model<a class="headerlink" href="#4-specify-the-domain-model" title="Permanent link">&para;</a></h2>
+<p>Write <code>spec/base/library.dml</code>:</p>
+<!-- play: write spec/base/library.dml -->
+<div class="highlight"><pre><span></span><code>entity Publisher {
+    @id id: Long
+    name: String
+    oneToMany books: Book mappedBy publisher
+}
+
+entity Book {
+    @id id: Long
+    title: String
+    isbn: String unique
+    publishedAt: Date?
+    manyToOne publisher: Publisher
+}
+</code></pre></div>
+<h2 id="4a-specify-forms-and-use-cases-uimd-ucmd">4a. Specify: forms and use cases (<code>.ui.md</code>, <code>.uc.md</code>)<a class="headerlink" href="#4a-specify-forms-and-use-cases-uimd-ucmd" title="Permanent link">&para;</a></h2>
+<p>The forms and the use cases are specs too. Pisa derives a first version of both from the model, without an LLM:</p>
+<div class="highlight"><pre><span></span><code>pisa<span class="w"> </span>propose-specs<span class="w"> </span>--out<span class="w"> </span>.
+</code></pre></div>
+<p>You should see: <code>Wrote spec/base/publisher.ui.md</code>, <code>Wrote spec/base/book.ui.md</code> and <code>Wrote spec/base/use-cases.uc.md</code>.</p>
+<ul>
+<li><strong><code>&lt;entity&gt;.ui.md</code></strong>: the list and the form of an entity as a PlantUML Salt mockup, in the look of the Quadrel app (<code>technology quadrel</code> in the
+  plan): the shell with the navigation, the list with "Add" and the menu ••• per row, the form with its sections and Cancel and Submit. The form box
+  <code>{+ … }</code> is the layout the app follows: each box <code>{^"…"</code> is a section, each line a line of fields (several on one line side by side), the labels are
+  its labels, a table of an inverse collection is a read-only table in the form. Every field of the model appears exactly once.</li>
+<li><strong><code>use-cases.uc.md</code></strong>: the use cases (create, change, delete per entity) with actor, goal, form and steps, and a use case diagram. With the Alpine
+  pages <code>generate</code> writes a browser test per use case (<code>Test:</code> line); the Quadrel pages have no browser tests yet, so here the file describes what the
+  application does.</li>
+</ul>
+<p>Change the form of a book: title and ISBN side by side, the date and the publisher in a section "Publication", and the date labelled
+"Published on". Write <code>spec/base/book.ui.md</code>:</p>
+<!-- play: write spec/base/book.ui.md -->
+<div class="highlight"><pre><span></span><code><span class="gh"># Form: Book</span>
+
+The form of <span class="sb">`Book`</span>, proposed by <span class="sb">`pisa propose-specs`</span> from the domain model. The Salt mockup below is
+the layout <span class="sb">`pisa generate`</span> renders: reorder the lines, group them in boxes, side by side in one line,
+or change the labels. Every field of the model must appear exactly once.
+
+<span class="sb">```plantuml</span>
+<span class="s">@startsalt</span>
+<span class="s">&lt;style&gt;</span>
+<span class="s">saltDiagram {</span>
+<span class="s">  BackgroundColor #EEEEEE</span>
+<span class="s">  FontName "Roboto"</span>
+<span class="s">  FontSize 14</span>
+<span class="s">  FontColor #1A1A1A</span>
+<span class="s">}</span>
+<span class="s">&lt;/style&gt;</span>
+<span class="s">{</span>
+<span class="s">  &lt;back:#FFFFFF&gt;&lt;size:16&gt;  ☰   &lt;color:#E2001A&gt;&lt;b&gt;+&lt;/b&gt;&lt;/color&gt;   &lt;b&gt;library-jeap&lt;/b&gt;                                                  &lt;/size&gt;&lt;/back&gt;</span>
+<span class="s">  &lt;back:#E2001A&gt;&lt;size:4&gt;                                                                                                    &lt;/size&gt;&lt;/back&gt;</span>
+<span class="s">  &lt;color:#6C757D&gt;Publishers&lt;/color&gt;     &lt;b&gt;Books&lt;/b&gt;</span>
+<span class="s">  .</span>
+<span class="s">  &lt;size:20&gt;&lt;b&gt;Books&lt;/b&gt;&lt;/size&gt;</span>
+<span class="s">  &lt;b&gt;All books&lt;/b&gt;                                        [&lt;color:#0B6FB8&gt;+ Add&lt;/color&gt;]</span>
+<span class="s">  {#</span>
+<span class="s">    &lt;b&gt;Title&lt;/b&gt; | &lt;b&gt;Isbn&lt;/b&gt; | &lt;b&gt;Published At&lt;/b&gt; | &lt;b&gt;Publisher&lt;/b&gt; | &lt;back:#FFFFFF&gt;    &lt;/back&gt;</span>
+<span class="s">    Title 1 | Isbn 1 | 2025-01-10 | Publisher 1 | &lt;b&gt;•••&lt;/b&gt;</span>
+<span class="s">    Title 2 | Isbn 2 | 2025-03-05 | Publisher 2 | &lt;b&gt;•••&lt;/b&gt;</span>
+<span class="s">  }</span>
+<span class="s">  &lt;size:12&gt;&lt;color:#6C757D&gt;1—2 of 2 entries          ••• Show · Edit · Delete&lt;/color&gt;&lt;/size&gt;</span>
+<span class="s">  .</span>
+<span class="s">  &lt;size:20&gt;&lt;b&gt;Create&lt;/b&gt;&lt;/size&gt;</span>
+<span class="s">  {+</span>
+<span class="s">    &lt;size:16&gt;&lt;b&gt;Books&lt;/b&gt;&lt;/size&gt;</span>
+<span class="s">    {^" "</span>
+<span class="s">      &lt;color:#1A1A1A&gt;Title&lt;/color&gt; &lt;color:#E2001A&gt;*&lt;/color&gt; | "title                   " | &lt;color:#1A1A1A&gt;Isbn&lt;/color&gt; &lt;color:#E2001A&gt;*&lt;/color&gt; | "isbn                    "</span>
+<span class="s">    }</span>
+<span class="s">    {^"Publication"</span>
+<span class="s">      &lt;color:#1A1A1A&gt;Published on&lt;/color&gt; | { "publishedAt             " | &lt;&amp;calendar&gt; }</span>
+<span class="s">      &lt;color:#1A1A1A&gt;Publisher&lt;/color&gt; | ^publisher^</span>
+<span class="s">    }</span>
+<span class="s">  }</span>
+<span class="s">  { [&lt;color:#333333&gt;  Cancel  &lt;/color&gt;] | [&lt;color:#FFFFFF&gt;&lt;back:#333333&gt;  Submit  &lt;/back&gt;&lt;/color&gt;] }</span>
+<span class="s">}</span>
+<span class="s">@endsalt</span>
+<span class="sb">```</span>
+</code></pre></div>
+<p>(Only the form box <code>{+ … }</code> changed; the list above it keeps its own header.) After step 7 the form at http://localhost:8080/quadrel/#/books/new
+looks like the mockup, and a publisher (Show) lists its books.</p>
+<h2 id="5-implement-generate">5. Implement: generate<a class="headerlink" href="#5-implement-generate" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>pisa<span class="w"> </span>generate<span class="w"> </span>--file<span class="w"> </span>spec/base/library.dml<span class="w"> </span>--out<span class="w"> </span>.
+</code></pre></div>
+<p>You should see: the list of the generated files: per entity a JPA class, a repository, a service, a DTO, a mapper, a REST controller and the tests,
+and the Quadrel app in <code>frontend/</code>. The app is the same for every model; only two files come from your model: <code>frontend/src/app/entities.ts</code> (per
+entity the REST path, the columns of the list and the fields of the form) and <code>frontend/src/assets/i18n/en.json</code> (the texts). Instead of the Alpine
+pages, <code>src/main/resources/static/index.html</code> leads to the app (<code>/quadrel/</code>).</p>
+<h2 id="6-check-the-jeap-starters-and-the-build-of-the-app-in-pomxml">6. Check: the jEAP starters and the build of the app in <code>pom.xml</code><a class="headerlink" href="#6-check-the-jeap-starters-and-the-build-of-the-app-in-pomxml" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>grep<span class="w"> </span>-n<span class="w"> </span><span class="s2">"jeap\|frontend-maven-plugin"</span><span class="w"> </span>pom.xml
+</code></pre></div>
+<p>You should see: the property <code>&lt;jeap-starter.version&gt;…&lt;/jeap-starter.version&gt;</code> and two dependencies with the group <code>ch.admin.bit.jeap</code>,
+<code>jeap-spring-boot-logging-starter</code> and <code>jeap-spring-boot-monitoring-starter</code>, both with <code>${jeap-starter.version}</code>. The parent stays <code>spring-boot-starter-parent</code>.
+And the <code>frontend-maven-plugin</code>: every Maven build runs <code>npm install</code> and <code>ng build</code> in <code>frontend/</code> and puts the app into
+<code>src/main/resources/static/quadrel/</code> (git ignores it, <code>.gitignore</code>). <code>-Dskip.npm -Dskip.installnodenpm</code> leaves the build of the app out.
+<code>README.md</code> says that the project runs on jEAP. The version is Pisa's default; <code>pisa update-versions</code> brings it up to the newest on Maven Central, and
+<code>versions { "ch.admin.bit.jeap:jeap-spring-boot-logging-starter" "…" }</code> in the backend pins it.</p>
+<h2 id="7-check-run-the-tests-and-start-it">7. Check: run the tests and start it<a class="headerlink" href="#7-check-run-the-tests-and-start-it" title="Permanent link">&para;</a></h2>
+<!-- play: tests -->
+<div class="highlight"><pre><span></span><code>./mvnw<span class="w"> </span><span class="nb">test</span>
+</code></pre></div>
+<p>You should see: <code>BUILD SUCCESS</code>. The first build downloads Spring Boot, the jEAP starters, Node.js and the npm packages, and builds the app.</p>
+<!-- play: server /actuator/health -->
+<div class="highlight"><pre><span></span><code>./mvnw<span class="w"> </span>spring-boot:run
+</code></pre></div>
+<p>You should see: Spring's banner and <code>Started LibraryJeapApplication</code>; the log lines carry the jEAP application name. Then:</p>
+<ul>
+<li>http://localhost:8080/ leads to the Quadrel app (<code>/quadrel/</code>): a navigation with Books and Publishers, a list per entity (5 example records each,
+  from <code>sampleData</code>), "Add", and per row Show, Edit and Delete. The form has a dropdown for the publisher of a book.</li>
+<li>http://localhost:8080/actuator/health answers <code>{"status":"UP"}</code>, and http://localhost:8080/actuator/prometheus the metrics: both come from the monitoring starter.</li>
+</ul>
+<p>End with <code>Ctrl+C</code>.</p>
+<h2 id="8-change-the-starters">8. Change the starters<a class="headerlink" href="#8-change-the-starters" title="Permanent link">&para;</a></h2>
+<p>Keep only the logging starter. In <code>spec/base/architecture.adl</code> change the block to:</p>
+<!-- play: write spec/base/architecture.adl -->
+<div class="highlight"><pre><span></span><code>architecture LibraryJeap {
+    container db : database {
+        engine h2
+    }
+    container api : backend {
+        package ch.admin.bit.jeap.library
+        uses db
+        components layered
+        platform jeap
+        jeap { logging }
+    }
+    container web : frontend {
+        technology quadrel
+        servedBy api
+    }
+    sampleData { entries 5  locale "de-CH" }
+}
+</code></pre></div>
+<p><code>pom.xml</code> is written once, by <code>init</code>. So <code>generate</code> stops and names the difference:</p>
+<!-- play: skip -->
+<div class="highlight"><pre><span></span><code>pisa<span class="w"> </span>generate<span class="w"> </span>--file<span class="w"> </span>spec/base/library.dml<span class="w"> </span>--out<span class="w"> </span>.
+</code></pre></div>
+<p>You should see: <code>jeap starters: plan logging monitoring, architecture.adl says logging</code>, and nothing is written. Apply the change with <code>init … --force</code>, then generate again:</p>
+<div class="highlight"><pre><span></span><code>pisa<span class="w"> </span>init<span class="w"> </span>--out<span class="w"> </span>.<span class="w"> </span>--artifact<span class="w"> </span>library-jeap<span class="w"> </span>--adl<span class="w"> </span>spec/base/architecture.adl<span class="w"> </span>--force
+pisa<span class="w"> </span>generate<span class="w"> </span>--file<span class="w"> </span>spec/base/library.dml<span class="w"> </span>--out<span class="w"> </span>.
+grep<span class="w"> </span>-c<span class="w"> </span><span class="s2">"jeap-spring-boot-monitoring-starter"</span><span class="w"> </span>pom.xml<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
+</code></pre></div>
+<p>You should see: <code>0</code>: the monitoring starter is gone, the logging starter stays.</p>
+<h2 id="9-check-reproduce-the-project">9. Check: reproduce the project<a class="headerlink" href="#9-check-reproduce-the-project" title="Permanent link">&para;</a></h2>
+<!-- play: slow -->
+<div class="highlight"><pre><span></span><code>pisa<span class="w"> </span>replay<span class="w"> </span>--from<span class="w"> </span>.<span class="w"> </span>--out<span class="w"> </span>../library-jeap-copy
+</code></pre></div>
+<p>You should see: every recorded step again and at the end that all files match the hashes of <code>.pisa/recipe.json</code>. The copy has the same <code>pom.xml</code> with the jEAP starter.</p>
+<h2 id="what-is-not-there-yet">What is not there yet<a class="headerlink" href="#what-is-not-there-yet" title="Permanent link">&para;</a></h2>
+<p>Only the starters for logging and monitoring. No jEAP security (the login stays <code>authentication session</code>), no messaging with Kafka, not the parent
+<code>jeap-spring-boot-parent</code>. The Quadrel app has no browser tests yet. The list is in the User Guide, section "Not yet possible".</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

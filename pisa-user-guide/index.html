@@ -900,6 +900,34 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#jeap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        jEAP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="jEAP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quadrel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quadrel
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#a-single-tier-site-no-server" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1599,6 +1627,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pisa-tutorial-jeap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    jEAP (Spring Boot platform)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2210,6 +2266,34 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#jeap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        jEAP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="jEAP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quadrel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quadrel
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#a-single-tier-site-no-server" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2737,7 +2821,7 @@
 <p><strong>Where to start:</strong></p>
 <ul>
 <li><strong>Brand new?</strong> Read <a href="#how-pisa-works">How Pisa works</a> (one minute), then <a href="#installing-pisa">Install</a> and follow the <a href="#quick-start">Quick start</a>.</li>
-<li><strong>Prefer a guided tour?</strong> Run <code>mkdir my-project &amp;&amp; cd my-project &amp;&amp; pisa init</code>, then <code>pisa play</code>. This lists three tutorials that build the same app step by step: the <a href="https://arcware-io.github.io/pisa/pisa-tutorial-spring-java/">Spring Boot (Java) tutorial</a>, the <a href="https://arcware-io.github.io/pisa/pisa-tutorial-hono-typescript/">Hono (TypeScript) tutorial</a> (each takes about an hour) and the <a href="https://arcware-io.github.io/pisa/pisa-tutorial-single-tier/">single-tier tutorial</a>, a site without a server (about half an hour).</li>
+<li><strong>Prefer a guided tour?</strong> Run <code>mkdir my-project &amp;&amp; cd my-project &amp;&amp; pisa init</code>, then <code>pisa play</code>. This lists the tutorials: three build the same app step by step, the <a href="https://arcware-io.github.io/pisa/pisa-tutorial-spring-java/">Spring Boot (Java) tutorial</a>, the <a href="https://arcware-io.github.io/pisa/pisa-tutorial-hono-typescript/">Hono (TypeScript) tutorial</a> (each takes about an hour) and the <a href="https://arcware-io.github.io/pisa/pisa-tutorial-single-tier/">single-tier tutorial</a>, a site without a server (about half an hour). The <a href="https://arcware-io.github.io/pisa/pisa-tutorial-jeap/">jEAP tutorial</a> builds a small Spring Boot application on the jEAP platform with a Quadrel interface (about a quarter of an hour).</li>
 <li><strong>Changing a running application?</strong> Read <a href="#changing-your-application-features-and-stories">Changing your application: features and stories</a>.</li>
 <li><strong>Setting up a machine?</strong> <a href="#setup-at-a-glance">Setup at a glance</a>: what you need to use Pisa and what you need to work on it.</li>
 <li><strong>Looking for a quick answer?</strong> The <a href="https://arcware-io.github.io/pisa/pisa-howto/">How-To</a> answers "How do I ...?" with the commands, and the <a href="https://arcware-io.github.io/pisa/pisa-faq/">FAQ</a> answers the usual questions (both are also in <code>doc/</code> of every project).</li>
@@ -3424,6 +3508,8 @@ pisa<span class="w"> </span>story<span class="w"> </span>--check<span class="w">
         package ch.ffhs.cas.library
         uses main
         components layered       // crud | layered
+        platform jeap            // optional, Spring only: the jEAP starters in the pom.xml
+        jeap { logging monitoring }   // optional: which starters (without the block: all)
         versions { "com.tngtech.archunit:archunit-junit5" "1.6.0" }   // the real name of a dependency, and its version, both in quotes
     }
     container web : frontend {
@@ -3486,6 +3572,10 @@ pisa<span class="w"> </span>story<span class="w"> </span>--check<span class="w">
 <td>Java base package (<code>--package</code> must not contradict it)</td>
 </tr>
 <tr>
+<td><code>platform jeap</code> + <code>jeap { … }</code></td>
+<td>The backend runs on jEAP: its starters go into <code>pom.xml</code> (<a href="#jeap">below</a>)</td>
+</tr>
+<tr>
 <td><code>versions { "name" "x.y.z" … }</code></td>
 <td>Pin specific library versions; the others stay. A library is named as in a <code>pom.xml</code> or <code>package.json</code>, in quotes (<a href="#library-names-in-versions">names</a>)</td>
 </tr>
@@ -3510,6 +3600,10 @@ pisa<span class="w"> </span>story<span class="w"> </span>--check<span class="w">
 <td>The frontend is delivered by the backend (documentation only: the pages are always served by the backend)</td>
 </tr>
 <tr>
+<td><code>technology alpine</code> / <code>quadrel</code></td>
+<td>The web interface: Alpine.js pages (the default) or an Angular app with Quadrel, the UI framework of jEAP (<a href="#quadrel">below</a>); <code>quadrel</code> only with a Spring backend</td>
+</tr>
+<tr>
 <td><code>storage json</code></td>
 <td>A site with <strong>no backend and no database</strong>: the data is one JSON file kept in the browser (<a href="#a-single-tier-site-no-server">below</a>)</td>
 </tr>
@@ -3531,7 +3625,7 @@ pisa<span class="w"> </span>story<span class="w"> </span>--check<span class="w">
 <tbody>
 <tr>
 <td>Backend, <code>runtime spring</code> (the default)</td>
-<td><code>org.springframework.boot:spring-boot-starter-parent</code> (springBoot), <code>org.webjars.npm:alpinejs</code> (alpinejs), <code>org.webjars.npm:validator</code> (validator), <code>org.webjars.npm:bootstrap</code> (bootstrap), <code>com.microsoft.playwright:playwright</code> (playwright), <code>com.tngtech.archunit:archunit-junit5</code> (archunit), <code>com.diffplug.spotless:spotless-maven-plugin</code> (spotless), <code>com.palantir.javaformat:palantir-java-format</code> (palantir), <code>org.codehaus.mojo:build-helper-maven-plugin</code> (buildHelper), <code>commons-validator:commons-validator</code> (commonsValidator), <code>net.datafaker:datafaker</code> (datafaker), <code>org.mapstruct:mapstruct</code> (mapstruct), <code>org.projectlombok:lombok-mapstruct-binding</code> (lombokMapstructBinding), <code>postgres</code> (postgres, the Docker image)</td>
+<td><code>org.springframework.boot:spring-boot-starter-parent</code> (springBoot), <code>org.webjars.npm:alpinejs</code> (alpinejs), <code>org.webjars.npm:validator</code> (validator), <code>org.webjars.npm:bootstrap</code> (bootstrap), <code>com.microsoft.playwright:playwright</code> (playwright), <code>com.tngtech.archunit:archunit-junit5</code> (archunit), <code>com.diffplug.spotless:spotless-maven-plugin</code> (spotless), <code>com.palantir.javaformat:palantir-java-format</code> (palantir), <code>org.codehaus.mojo:build-helper-maven-plugin</code> (buildHelper), <code>commons-validator:commons-validator</code> (commonsValidator), <code>net.datafaker:datafaker</code> (datafaker), <code>org.mapstruct:mapstruct</code> (mapstruct), <code>org.projectlombok:lombok-mapstruct-binding</code> (lombokMapstructBinding), <code>ch.admin.bit.jeap:jeap-spring-boot-logging-starter</code> (jeapStarter, the version of all jEAP starters), <code>postgres</code> (postgres, the Docker image)</td>
 </tr>
 <tr>
 <td>Backend, <code>runtime hono</code></td>
@@ -3696,6 +3790,38 @@ docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> 
 </table>
 <p>The records are made only when the database is empty, so a SQLite file with data is left alone. To see the demo data in a container, set the variable to <code>true</code> in the <code>Dockerfile</code> (it is yours after the first write). Delete the block and run <code>init --force</code> and <code>generate</code>: the loader or the seed is then removed (or listed, if you changed it).</p>
 <p><strong>Checked</strong> (2026-11-18): a project from the address book model with <code>entries 5</code> and <code>locale "de-CH"</code>, for Spring with H2 (the tests pass, the application starts with 5 persons, their addresses and 5 countries) and for Hono with SQLite (<code>npm run typecheck</code>, <code>npm start</code>; the second start leaves the data alone). <strong>Not checked:</strong> the layered style and <code>unique</code> fields in a running project, PostgreSQL with Hono, the other locales (each Faker library knows its own set; where a region has no data, the language or English is used).</p>
+<h3 id="jeap">jEAP<a class="headerlink" href="#jeap" title="Permanent link">&para;</a></h3>
+<p><a href="https://github.com/jeap-admin-ch">jEAP</a> is the Spring Boot platform of the Swiss Federal Office of Information Technology. With <code>platform jeap</code> in the backend, <code>pisa init</code> puts its starters into <code>pom.xml</code>; the block <code>jeap { … }</code> chooses which ones:</p>
+<div class="highlight"><pre><span></span><code>container api : backend {
+    authentication session
+    package ch.admin.bit.jeap.library
+    components layered
+    platform jeap
+    jeap { logging monitoring }   // logging: structured logs; monitoring: metrics and health (Prometheus)
+}
+</code></pre></div>
+<ul>
+<li>Without the block, <code>platform jeap</code> turns on all starters Pisa knows (<code>logging</code> and <code>monitoring</code>). An empty block, a starter named twice or an unknown one is an error, and so is the block without <code>platform jeap</code>.</li>
+<li>Only with <code>runtime spring</code> (the default): with <code>runtime hono</code> it is an error.</li>
+<li>The starters share one version, <code>jeap-starter.version</code> in <code>pom.xml</code>; <code>pisa update-versions</code> looks it up as <code>ch.admin.bit.jeap:jeap-spring-boot-logging-starter</code>, and <code>versions { … }</code> can pin it.</li>
+<li>The parent of <code>pom.xml</code> stays <code>spring-boot-starter-parent</code>, and the login stays <code>authentication session</code>. What jEAP offers beyond the two starters is in <a href="#not-yet-possible">Not yet possible</a>.</li>
+<li>Without <code>platform</code> nothing changes: the project is the same as before.</li>
+</ul>
+<p>A step-by-step course: the <a href="../pisa-tutorial-jeap/">jEAP tutorial</a> (<code>pisa play jeap</code>), with a Quadrel interface.</p>
+<h4 id="quadrel">Quadrel<a class="headerlink" href="#quadrel" title="Permanent link">&para;</a></h4>
+<p>With <code>technology quadrel</code> in the frontend container, the web interface is an Angular app with <a href="https://www.npmjs.com/package/@quadrel-enterprise-ui/framework">Quadrel</a>, the UI framework of jEAP, instead of the Alpine.js pages:</p>
+<div class="highlight"><pre><span></span><code>container web : frontend {
+    technology quadrel
+    servedBy api
+}
+</code></pre></div>
+<ul>
+<li>The app lives in <code>frontend/</code> of the project. It is the same for every model; <code>pisa generate</code> writes it with two files from your model: <code>frontend/src/app/entities.ts</code> (per entity the REST path, the key, the columns of the list and the fields of the form, from the same data as the Alpine pages) and <code>frontend/src/assets/i18n/en.json</code> (the texts). Like all generated files they are rewritten on every <code>generate</code>.</li>
+<li>It has a list per entity with "Add" and, per row, Show, Edit and Delete (with a question first); forms with a dropdown for a reference and an enum, a date picker, a section per composed part; with <code>authentication session</code> the rights of <code>/api/me</code>, the user, "Change password" and "Sign out", and the login pages in the look of Quadrel.</li>
+<li><code>pom.xml</code> builds it with the <code>frontend-maven-plugin</code>: every Maven build installs a Node.js into <code>target/</code>, runs <code>npm install</code> and <code>ng build</code> in <code>frontend/</code> and puts the app into <code>src/main/resources/static/quadrel/</code> (<code>.gitignore</code> leaves it and <code>frontend/node_modules/</code> out, and the recipe does not record them, so <code>pisa replay</code> stays exact). <code>-Dskip.npm -Dskip.installnodenpm</code> leaves the build of the app out. <code>/</code> leads to the app.</li>
+<li>Only with a Spring backend: <code>runtime hono</code> or <code>storage json</code> is an error.</li>
+<li>The form follows <code>spec/base/&lt;entity&gt;.ui.md</code>: each box <code>{^"…"</code> of the form is a section, each line a line of fields (several on one line side by side), the labels are the labels, and a table of an inverse collection (the books of a publisher) is a read-only table once the row exists. With <code>technology quadrel</code> in the plan, <code>pisa propose-specs</code> draws the mockup in the look of the app (shell, list with •••, form with Cancel and Submit); only the form box <code>{+ … }</code> is read as the layout.</li>
+</ul>
 <h3 id="a-single-tier-site-no-server">A single-tier site (no server)<a class="headerlink" href="#a-single-tier-site-no-server" title="Permanent link">&para;</a></h3>
 <p>The same model can run with one tier only: a web site of plain HTML and Alpine.js, with no backend and no database. Its data is one JSON file: kept in the browser, and saved and loaded as a file. Only the <code>.adl</code> changes; the <code>.dml</code> is the same one you would give Spring or Hono. A step-by-step course: the <a href="../pisa-tutorial-single-tier/">single-tier tutorial</a> (<code>pisa play single-tier</code>).</p>
 <div class="highlight"><pre><span></span><code>architecture Library {
@@ -4801,6 +4927,14 @@ pisa<span class="w"> </span>generate<span class="w"> </span>--file<span class="w
 <td>Tests of layout effects in the browser; tests for <code>composed</code> lists; error cases for relationships (the tests of relations set only one row of the other side).</td>
 </tr>
 <tr>
+<td>jEAP</td>
+<td>Only the starters for logging and monitoring. No jEAP security (OAuth2 resource server with an OIDC server: the login stays <code>authentication session</code>), no messaging with Kafka, not the parent <code>jeap-spring-boot-parent</code>.</td>
+</tr>
+<tr>
+<td>Quadrel</td>
+<td>Only with Spring. No browser tests of the Quadrel pages yet (the Alpine pages have them); the use cases of <code>.uc.md</code> get no browser test; no <code>manyToMany</code> field in the form; only English texts. The versions of Angular and Quadrel are fixed in Pisa's templates, <code>update-versions</code> does not change them.</td>
+</tr>
+<tr>
 <td>Other targets</td>
 <td>Quarkus and others. The old <code>prisma-hono-ink</code> target doesn't support <code>composed</code>.</td>
 </tr>
@@ -4818,7 +4952,7 @@ pisa<span class="w"> </span>generate<span class="w"> </span>--file<span class="w
 <tbody>
 <tr>
 <td>next release (not released yet)</td>
-<td>The editor writes a PlantUML diagram of the architecture when an <code>.adl</code> is saved: <code>architecture.puml</code> and <code>architecture-view.md</code> (see <a href="#the-diagram-of-the-architecture">The diagram of the architecture</a>). <code>pisa mcp</code> offers six tools: the new <code>parse_architecture</code> (an <code>.adl</code> as JSON) and <code>read_spec</code> (list and read the files in <code>spec/</code>) only read.</td>
+<td>The editor writes a PlantUML diagram of the architecture when an <code>.adl</code> is saved: <code>architecture.puml</code> and <code>architecture-view.md</code> (see <a href="#the-diagram-of-the-architecture">The diagram of the architecture</a>). <code>pisa mcp</code> offers six tools: the new <code>parse_architecture</code> (an <code>.adl</code> as JSON) and <code>read_spec</code> (list and read the files in <code>spec/</code>) only read. jEAP: <code>platform jeap</code> and the block <code>jeap { logging monitoring }</code> in the backend of the <code>.adl</code> put the jEAP starters into <code>pom.xml</code> (see <a href="#jeap">jEAP</a>); new optional plan keys <code>platform</code>, <code>jeap</code> and <code>versions.jeapStarter</code>; the editor completes them. Quadrel: <code>technology quadrel</code> in the frontend makes the web interface an Angular app with Quadrel in <code>frontend/</code>, built by Maven (see <a href="#quadrel">Quadrel</a>); new optional plan key <code>frontend.technology</code>. The <a href="../pisa-tutorial-jeap/">jEAP tutorial</a> (<code>pisa play jeap</code>) builds both.</td>
 </tr>
 <tr>
 <td>0.18.0</td>
