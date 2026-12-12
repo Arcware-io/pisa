@@ -3828,6 +3828,7 @@ docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> 
 <li>It has a list per entity with "Add" and, per row, Show, Edit and Delete (with a question first); forms with a dropdown for a reference and an enum, a date picker, a section per composed part; with <code>authentication session</code> the rights of <code>/api/me</code>, the user, "Change password" and "Sign out", and the login pages in the look of Quadrel.</li>
 <li><code>pom.xml</code> builds it with the <code>frontend-maven-plugin</code>: every Maven build installs a Node.js into <code>target/</code>, runs <code>npm install</code> and <code>ng build</code> in <code>frontend/</code> and puts the app into <code>src/main/resources/static/quadrel/</code> (<code>.gitignore</code> leaves it and <code>frontend/node_modules/</code> out, and the recipe does not record them, so <code>pisa replay</code> stays exact). <code>-Dskip.npm -Dskip.installnodenpm</code> leaves the build of the app out. <code>/</code> leads to the app.</li>
 <li>Only with a Spring backend: <code>runtime hono</code> or <code>storage json</code> is an error.</li>
+<li><strong>Browser tests</strong> (<code>./mvnw test -Pui</code>, Playwright): per entity the list, creating, changing, showing and deleting a row through the menu •••, the choices of a reference and the tables of inverse collections; the navigation of the shell; with <code>authentication session</code> the first sign-in with choosing a password; and one test per use case of <code>spec/base/*.uc.md</code> (<code>Test:</code> line). The navigation names who is signed in: «Sign out (name)».</li>
 <li>The form follows <code>spec/base/&lt;entity&gt;.ui.md</code>: each box <code>{^"…"</code> of the form is a section, each line a line of fields (several on one line side by side), the labels are the labels, and a table of an inverse collection (the books of a publisher) is a read-only table once the row exists. With <code>technology quadrel</code> in the plan, <code>pisa propose-specs</code> draws the mockup in the look of the app (shell, list with •••, form with Cancel and Submit); only the form box <code>{+ … }</code> is read as the layout.</li>
 </ul>
 <h3 id="a-single-tier-site-no-server">A single-tier site (no server)<a class="headerlink" href="#a-single-tier-site-no-server" title="Permanent link">&para;</a></h3>
@@ -4940,7 +4941,7 @@ pisa<span class="w"> </span>generate<span class="w"> </span>--file<span class="w
 </tr>
 <tr>
 <td>Quadrel</td>
-<td>Only with Spring. No browser tests of the Quadrel pages yet (the Alpine pages have them); the use cases of <code>.uc.md</code> get no browser test; no <code>manyToMany</code> field in the form; only English texts. The versions of Angular and Quadrel are fixed in Pisa's templates, <code>update-versions</code> does not change them.</td>
+<td>Only with Spring. The browser tests check behaviour (list, form, menu •••, navigation, sign-in), not the look; no tests of invalid input in the form (the Alpine pages have them); no <code>manyToMany</code> field in the form; only English texts. The versions of Angular and Quadrel are fixed in Pisa's templates, <code>update-versions</code> does not change them.</td>
 </tr>
 <tr>
 <td>Other targets</td>

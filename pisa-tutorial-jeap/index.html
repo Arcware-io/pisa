@@ -1092,8 +1092,8 @@ entity Book {
   <code>{+ … }</code> is the layout the app follows: each box <code>{^"…"</code> is a section, each line a line of fields (several on one line side by side), the labels are
   its labels, a table of an inverse collection is a read-only table in the form. Every field of the model appears exactly once.</li>
 <li><strong><code>use-cases.uc.md</code></strong>: the use cases (create, change, delete per entity) with actor, goal, form and steps, and a use case diagram. With the Alpine
-  pages <code>generate</code> writes a browser test per use case (<code>Test:</code> line); the Quadrel pages have no browser tests yet, so here the file describes what the
-  application does.</li>
+  <code>generate</code> writes a browser test per use case (<code>Test:</code> line) for the Quadrel pages; <code>./mvnw test -Pui</code> runs them with the page tests (Playwright,
+  the first run downloads Chromium).</li>
 </ul>
 <p>Change the form of a book: title and ISBN side by side, the date and the publisher in a section "Publication", and the date labelled
 "Published on". Write <code>spec/base/book.ui.md</code>:</p>
@@ -1215,7 +1215,7 @@ grep<span class="w"> </span>-c<span class="w"> </span><span class="s2">"jeap-spr
 <p>You should see: every recorded step again and at the end that all files match the hashes of <code>.pisa/recipe.json</code>. The copy has the same <code>pom.xml</code> with the jEAP starter.</p>
 <h2 id="what-is-not-there-yet">What is not there yet<a class="headerlink" href="#what-is-not-there-yet" title="Permanent link">&para;</a></h2>
 <p>Only the starters for logging and monitoring. No jEAP security (the login stays <code>authentication session</code>), no messaging with Kafka, not the parent
-<code>jeap-spring-boot-parent</code>. The Quadrel app has no browser tests yet. The list is in the User Guide, section "Not yet possible".</p>
+<code>jeap-spring-boot-parent</code>. The browser tests of the Quadrel app check behaviour, not the look. The list is in the User Guide, section "Not yet possible".</p>
 
 
 
