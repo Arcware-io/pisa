@@ -2817,7 +2817,7 @@
 
 <h1 id="pisa-user-guide">Pisa User Guide<a class="headerlink" href="#pisa-user-guide" title="Permanent link">&para;</a></h1>
 <p>Pisa turns a short description of your data and architecture into a working web application — a REST API, web pages, tests and build files — in either Java (Spring Boot) or TypeScript (Hono + Prisma).</p>
-<p>This guide covers <strong>Pisa 0.18.0</strong>. If anything here disagrees with <code>pisa --help</code>, trust the help output.</p>
+<p>This guide covers <strong>Pisa 0.19.0</strong>. If anything here disagrees with <code>pisa --help</code>, trust the help output.</p>
 <p><strong>Where to start:</strong></p>
 <ul>
 <li><strong>Brand new?</strong> Read <a href="#how-pisa-works">How Pisa works</a> (one minute), then <a href="#installing-pisa">Install</a> and follow the <a href="#quick-start">Quick start</a>.</li>
@@ -4840,7 +4840,7 @@ pisa<span class="w"> </span>generate<span class="w"> </span>--file<span class="w
 </tbody>
 </table>
 <h2 id="not-yet-possible">Not yet possible<a class="headerlink" href="#not-yet-possible" title="Permanent link">&para;</a></h2>
-<p>So you don't go looking for things that aren't there yet (as of 0.18.0):</p>
+<p>So you don't go looking for things that aren't there yet (as of 0.19.0):</p>
 <table>
 <thead>
 <tr>
@@ -4962,7 +4962,7 @@ pisa<span class="w"> </span>generate<span class="w"> </span>--file<span class="w
 </thead>
 <tbody>
 <tr>
-<td>next release (not released yet)</td>
+<td>0.19.0</td>
 <td>The editor writes a PlantUML diagram of the architecture when an <code>.adl</code> is saved: <code>architecture.puml</code> and <code>architecture-view.md</code> (see <a href="#the-diagram-of-the-architecture">The diagram of the architecture</a>). <code>pisa mcp</code> offers six tools: the new <code>parse_architecture</code> (an <code>.adl</code> as JSON) and <code>read_spec</code> (list and read the files in <code>spec/</code>) only read. jEAP: <code>platform jeap</code> and the block <code>jeap { logging monitoring }</code> in the backend of the <code>.adl</code> put the jEAP starters into <code>pom.xml</code> (see <a href="#jeap">jEAP</a>); new optional plan keys <code>platform</code>, <code>jeap</code> and <code>versions.jeapStarter</code>; the editor completes them. Quadrel: <code>technology quadrel</code> in the frontend makes the web interface an Angular app with Quadrel in <code>frontend/</code>, built by Maven (see <a href="#quadrel">Quadrel</a>); new optional plan key <code>frontend.technology</code>. The <a href="../pisa-tutorial-jeap/">jEAP tutorial</a> (<code>pisa play jeap</code>) builds both. Guided input in the <code>.adl</code> editor: explanations on every proposal and in the hover, snippets with placeholders, the values open after their keyword, quick fixes for many messages (see <a href="#setting-up-your-editor-optional">Setting up your editor</a>).</td>
 </tr>
 <tr>
