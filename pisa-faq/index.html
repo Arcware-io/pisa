@@ -984,6 +984,61 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#what-is-the-difference-between-pisa-extend-and-pisa-story" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is the difference between pisa extend and pisa story?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#is-there-a-pisa-feature-command" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Is there a pisa feature command?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-do-i-run-a-full-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How do I run a full check?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-does-pisa-story---specify-refuse-to-run-in-ci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why does pisa story --specify refuse to run in CI?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i-changed-the-adl-and-generate-stops-what-now" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I changed the .adl, and generate stops. What now?
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1863,6 +1918,61 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#what-is-the-difference-between-pisa-extend-and-pisa-story" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is the difference between pisa extend and pisa story?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#is-there-a-pisa-feature-command" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Is there a pisa feature command?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-do-i-run-a-full-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How do I run a full check?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-does-pisa-story---specify-refuse-to-run-in-ci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why does pisa story --specify refuse to run in CI?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i-changed-the-adl-and-generate-stops-what-now" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I changed the .adl, and generate stops. What now?
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2055,13 +2165,23 @@
 <h3 id="what-are-the-open-points-that---specify-asks-me-about">What are the open points that <code>--specify</code> asks me about?<a class="headerlink" href="#what-are-the-open-points-that---specify-asks-me-about" title="Permanent link">&para;</a></h3>
 <p>What your text leaves undecided, as questions the model could not answer itself. At a terminal Pisa asks them (at most five), proposes an answer from its documentation where it is sure, and writes the spec after your Enter. With <code>--no-ask</code>, in CI or without a terminal it does not ask and the points stay under <code>## Open</code>. See <a href="../pisa-user-guide/#pisa-story">pisa story</a>.</p>
 <h3 id="how-do-i-ask-pisa-a-question">How do I ask Pisa a question?<a class="headerlink" href="#how-do-i-ask-pisa-a-question" title="Permanent link">&para;</a></h3>
-<p><code>pisa ask "&lt;question&gt;"</code> looks it up in the documentation that comes with Pisa and prints the best passages with their source. <code>pisa ask --next</code> says what to do next in the current folder. See <a href="../pisa-user-guide/#pisa-ask">pisa ask</a>.</p>
+<p><code>pisa ask "&lt;question&gt;"</code> looks it up in the documentation that comes with Pisa and prints the best passage whole and readable, with where it comes from, and a few more places to read. <code>pisa ask --next</code> says what to do next in the current folder. See <a href="../pisa-user-guide/#pisa-ask">pisa ask</a>.</p>
 <h3 id="what-does-the-confidence-of-pisa-ask-mean">What does the confidence of <code>pisa ask</code> mean?<a class="headerlink" href="#what-does-the-confidence-of-pisa-ask-mean" title="Permanent link">&para;</a></h3>
 <p><code>high</code>, <code>medium</code> or <code>low</code> says how well the best passage fits the words of your question. It is not a probability. With <code>low</code> the documentation does not answer the question clearly.</p>
 <h3 id="how-do-i-see-the-options-of-a-command">How do I see the options of a command?<a class="headerlink" href="#how-do-i-see-the-options-of-a-command" title="Permanent link">&para;</a></h3>
 <p><code>pisa &lt;command&gt; --help</code> or <code>pisa help &lt;command&gt;</code>. Help runs nothing.</p>
 <h3 id="does-the-guide-in-doc-match-my-pisa">Does the guide in <code>doc/</code> match my Pisa?<a class="headerlink" href="#does-the-guide-in-doc-match-my-pisa" title="Permanent link">&para;</a></h3>
 <p>Yes: <code>pisa init</code> copies the documents of the Pisa version that made the project into <code>doc/</code>.</p>
+<h3 id="what-is-the-difference-between-pisa-extend-and-pisa-story">What is the difference between <code>pisa extend</code> and <code>pisa story</code>?<a class="headerlink" href="#what-is-the-difference-between-pisa-extend-and-pisa-story" title="Permanent link">&para;</a></h3>
+<p>Same five phases (<code>--specify</code>, <code>--plan</code>, <code>--test</code>, <code>--implement</code>, <code>--check</code>), different target. <code>pisa story</code> changes <strong>your application</strong>, in its project folder. <code>pisa extend</code> changes <strong>Pisa itself</strong> and works only in a checkout of the Pisa repository. If you built an app with Pisa, you want <code>pisa story</code>. See <a href="../pisa-howto/#should-i-use-pisa-extend-or-pisa-story-is-there-a-pisa-feature-command">Should I use <code>pisa extend</code> or <code>pisa story</code>?</a></p>
+<h3 id="is-there-a-pisa-feature-command">Is there a <code>pisa feature</code> command?<a class="headerlink" href="#is-there-a-pisa-feature-command" title="Permanent link">&para;</a></h3>
+<p>No. A feature is a folder that groups stories. Create one with <code>pisa story --specify "&lt;sentence&gt;"</code> (a new feature, or the one the model picks), choose it with <code>--feature &lt;NNN&gt;</code>, and list them with <code>pisa story --list</code> or <code>pisa extend --list</code>.</p>
+<h3 id="how-do-i-run-a-full-check">How do I run a full check?<a class="headerlink" href="#how-do-i-run-a-full-check" title="Permanent link">&para;</a></h3>
+<p>For your application: <code>pisa story --check --full</code>. For Pisa itself, in a checkout: <code>pisa extend --check --full</code> (add <code>--suites</code> for the test suites of Pisa and dml-lang). The tests of the application are <code>./mvnw test</code> or <code>npm test</code>, and <code>pisa replay</code> proves that the project can be rebuilt. The table is in <a href="../pisa-howto/#how-do-i-run-a-full-check-how-do-i-check-everything">How do I run a full check?</a>.</p>
+<h3 id="why-does-pisa-story---specify-refuse-to-run-in-ci">Why does <code>pisa story --specify</code> refuse to run in CI?<a class="headerlink" href="#why-does-pisa-story---specify-refuse-to-run-in-ci" title="Permanent link">&para;</a></h3>
+<p>Every command that calls a language model (<code>--specify</code>, <code>--test</code>, the second call of <code>--implement</code>, <code>--explain</code>, the <code>propose-</code> commands) stops when the environment variable <code>CI</code> is set. The commands without a model, such as <code>--plan</code>, <code>--check</code>, <code>--list</code> and <code>pisa story --test --adopt</code>, run in CI.</p>
+<h3 id="i-changed-the-adl-and-generate-stops-what-now">I changed the <code>.adl</code>, and <code>generate</code> stops. What now?<a class="headerlink" href="#i-changed-the-adl-and-generate-stops-what-now" title="Permanent link">&para;</a></h3>
+<p>Build files like <code>pom.xml</code> are written once, at <code>init</code>. After a change in the architecture description, run <code>pisa init … --adl … --force</code> first, then <code>pisa generate</code> again. To move a project to another runtime (for example from Hono to Spring), do it in a new folder so that no file of the old architecture stays behind.</p>
 <h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h2>
 <h3 id="can-i-have-several-backends-or-databases">Can I have several backends or databases?<a class="headerlink" href="#can-i-have-several-backends-or-databases" title="Permanent link">&para;</a></h3>
 <p>Not yet. See <a href="../pisa-user-guide/#not-supported-in-the-adl">Not supported in the <code>.adl</code></a>.</p>

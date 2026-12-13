@@ -4428,19 +4428,21 @@ pisa extend --format                        # tidies the Markdown of every featu
 <li><strong><code>--format</code></strong> runs every Markdown file of every feature through a deterministic formatter (aligned table columns, one blank line around a heading, trailing spaces gone, dates as <code>YYYY-MM-DD HH:MM UTC</code>, a final newline; code blocks are left alone) and lists the files it changed. No model, no API key. Every phase formats its Markdown first, so you rarely need it yourself.</li>
 </ul>
 <h3 id="pisa-ask">pisa ask<a class="headerlink" href="#pisa-ask" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code>pisa ask "&lt;question&gt;" [--project &lt;dir&gt;]
+<div class="highlight"><pre><span></span><code>pisa ask "&lt;question&gt;" [--plain|--readable] [--project &lt;dir&gt;]
 pisa ask --next [--project &lt;dir&gt;]
 </code></pre></div>
 <p>Looks a question up in the documentation that comes with Pisa (this guide, the tutorials, the <a href="../pisa-howto/">How-To</a>, the <a href="../pisa-faq/">FAQ</a> and the help of every command) and prints the best passages, the best first, each with its source. It needs no model and writes nothing. It is a light retrieval: the documents are cut into passages (each with its heading path) and ranked by a keyword search (BM25 over word stems, where a heading counts more than the text); there is no embedding and no vector store, and the index is built in memory on each call.</p>
 <div class="highlight"><pre><span></span><code>$ pisa ask "how do I reset a forgotten password?"
-Confidence: high
+Answer (confidence: high)
+How do I reset a forgotten password?    pisa-howto.md &gt; Login, users and roles &gt; How do I reset a forgotten password?
 
-1. pisa-howto.md &gt; Login, users and roles &gt; How do I reset a forgotten password?
-   Delete the user's row from the table `usr_password`. ...
+  Delete the user's row from the table usr_password. With the in-memory H2 database the table
+  empties on every restart anyway.
 </code></pre></div>
 <ul>
-<li><strong>Confidence</strong> is <code>high</code>, <code>medium</code> or <code>low</code>. It says how well the best passage fits the words of your question (how many of them it holds, and how far ahead it is of the next one). It is <strong>not a probability</strong>. With <code>low</code>, Pisa adds that the documentation does not answer the question clearly; the passages are still shown. With nothing found at all, the exit code is 1.</li>
-<li><strong>German questions</strong> work for the common words ("Wie schalte ich den Login ein?"); the passages stay English.</li>
+<li><strong>Confidence</strong> (the first line) is <code>high</code>, <code>medium</code> or <code>low</code>. It says how well the best passage fits the words of your question (how many of them it holds, and how far ahead it is of the next one). It is <strong>not a probability</strong>. With <code>low</code>, Pisa adds that the documentation does not answer the question clearly; the passages are still shown. With nothing found at all, the exit code is 1.</li>
+<li><strong>German questions</strong> work for the common words ("Wie schalte ich den Login ein?"); the passages stay English. In the readable form the frame of the answer is German too (<code>Antwort (Sicherheit: hoch)</code>, <code>Mehr dazu:</code>).</li>
+<li><strong>The answer</strong> is the best passage whole, in plain words: its heading, where it comes from, then its text (a table as one line per row, a code block indented). Under <code>More:</code> follow the passages that are about as good, at most three. With the confidence <code>low</code> Pisa says <code>I am not sure.</code> and lists <code>Closest passages:</code>. The scripts and the MCP tool <code>lookup_docs</code> get the same content in a fixed form.</li>
 <li><strong><code>--next</code></strong> looks at the files in the folder (or <code>--project</code>) and says what to do next, with the passage that explains it: no <code>spec/</code> yet (<code>pisa init</code>), no <code>.dml</code> (write the model), nothing generated yet (<code>pisa generate</code>), then the first story that is not yet accepted (<code>pisa story</code>).</li>
 </ul>
 <h3 id="pisa-setup">pisa setup<a class="headerlink" href="#pisa-setup" title="Permanent link">&para;</a></h3>
