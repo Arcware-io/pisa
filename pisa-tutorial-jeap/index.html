@@ -1032,6 +1032,8 @@ pisa<span class="w"> </span>init
         engine h2
     }
     container api : backend {
+        runtime spring
+        authentication session
         package ch.admin.bit.jeap.library
         uses db
         components layered
@@ -1047,7 +1049,9 @@ pisa<span class="w"> </span>init
 </code></pre></div>
 <p>The two new lines:</p>
 <ul>
-<li><code>platform jeap</code>: the backend runs on jEAP. Only with Spring Boot (<code>runtime spring</code>, the default); with <code>runtime hono</code> it is an error.</li>
+<li><code>runtime spring</code>: the backend is Spring Boot (the default, written out here so the file says it).</li>
+<li><code>authentication session</code>: login with users and roles (User Guide, section "Adding login, users and roles"). Without it the application has no login and everything is open. It is the plain Spring login, not jEAP security (see the end of this tutorial).</li>
+<li><code>platform jeap</code>: the backend runs on jEAP. Only with Spring Boot (<code>runtime spring</code>); with <code>runtime hono</code> it is an error.</li>
 <li>
 <p><code>jeap { logging monitoring }</code>: which starters go into <code>pom.xml</code>. <code>logging</code> gives structured logs, <code>monitoring</code> metrics and health (Prometheus).
   Without the block, <code>platform jeap</code> turns on both. An empty block, a starter named twice or an unknown one is an error, and so is the block without <code>platform jeap</code>.</p>
@@ -1172,6 +1176,7 @@ And the <code>frontend-maven-plugin</code>: every Maven build runs <code>npm ins
 </code></pre></div>
 <p>You should see: Spring's banner and <code>Started LibraryJeapApplication</code>; the log lines carry the jEAP application name. Then:</p>
 <ul>
+<li>http://localhost:8080/ asks you to sign in first: <strong><code>admin</code> / <code>admin</code></strong>, then choose a new password (twice, at least 8 characters). The pages below, and the two <code>/actuator</code> addresses, need that login.</li>
 <li>http://localhost:8080/ leads to the Quadrel app (<code>/quadrel/</code>): a navigation with Books and Publishers, a list per entity (5 example records each,
   from <code>sampleData</code>), "Add", and per row Show, Edit and Delete. The form has a dropdown for the publisher of a book.</li>
 <li>http://localhost:8080/actuator/health answers <code>{"status":"UP"}</code>, and http://localhost:8080/actuator/prometheus the metrics: both come from the monitoring starter.</li>
@@ -1185,6 +1190,8 @@ And the <code>frontend-maven-plugin</code>: every Maven build runs <code>npm ins
         engine h2
     }
     container api : backend {
+        runtime spring
+        authentication session
         package ch.admin.bit.jeap.library
         uses db
         components layered
